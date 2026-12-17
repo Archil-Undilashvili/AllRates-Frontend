@@ -11,13 +11,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const tabs = document.querySelectorAll('.user-side-tab');
     const watchPanel = document.getElementById('watchlistPanel');
-    const calendarPanel = document.getElementById('calendarPanel');
-    const calendarContent = document.getElementById('economicCalendarContent');
-    const calendarRefreshBtn = document.getElementById('calendarRefreshBtn');
-    const calendarCountryInputs = document.querySelectorAll('[data-calendar-country]');
-    const calendarPeriodButtons = document.querySelectorAll('[data-calendar-period]');
-    const calendarFromDate = document.getElementById('calendarFromDate');
-    const calendarToDate = document.getElementById('calendarToDate');
     const categoryButtons = document.querySelectorAll('.watch-category-btn');
     const searchArea = document.querySelector('.watch-search-area');
     const searchInput = document.getElementById('watchSearchInput');
@@ -51,9 +44,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     let openAlertEditorId = '';
     let openOptionsId = '';
     let watchAlerts = {};
-    let calendarLoaded = false;
-    let calendarLoading = false;
-    let activeCalendarPeriod = 'current-week';
     const alertDrafts = {};
     const flashingIds = new Set();
 
@@ -512,168 +502,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function valueSignature(item) {
         return [item.value, item.buy, item.sell, item.spread, item.updatedAtText].map(value => String(value || '')).join('|');
-    }
-
-    function countryLabel(country) {
-        if (country === 'GE') return 'საქართველო';
-        if (country === 'US') return 'United States';
-        if (country === 'EU') return 'Euro Zone';
-        if (country === 'UK') return 'United Kingdom';
-        return country || '-';
-    }
-
-    function countryFlagSrc(country) {
-        if (country === 'GE') return 'https://flagcdn.com/w40/ge.png';
-        if (country === 'US') return 'Logos/US.png';
-        if (country === 'EU') return 'Logos/EU.png';
-        if (country === 'UK') return 'Logos/GB.png';
-        return '';
-    }
-
-    function calendarCountryHtml(event) {
-        const country = event.country || '';
-        const label = event.countryName || countryLabel(country);
-        const flag = countryFlagSrc(country);
-        return flag
-            ? `<img class="calendar-country-flag" src="${escapeHtml(flag)}" alt="${escapeHtml(label)}" title="${escapeHtml(label)}">`
-            : `<b class="calendar-country calendar-country-${escapeHtml(country.toLowerCase())}" title="${escapeHtml(label)}">${escapeHtml(country || '-')}</b>`;
-    }
-
-    function calendarDateLabel(value, fallbackTime = '') {
-        const date = new Date(value);
-        if (Number.isNaN(date.getTime())) return fallbackTime || '-';
-        const day = new Intl.DateTimeFormat('ka-GE', {
-            timeZone: 'Asia/Tbilisi',
-            month: 'short',
-            day: '2-digit'
-        }).format(date);
-        const time = new Intl.DateTimeFormat('ka-GE', {
-            timeZone: 'Asia/Tbilisi',
-            hour: '2-digit',
-            minute: '2-digit',
-            hourCycle: 'h23'
-        }).format(date);
-        return `${day} · ${time}`;
-    }
-
-    function dateInputValue(date) {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        return `${year}-${month}-${day}`;
-    }
-
-    function startOfWeek(date) {
-        const start = new Date(date);
-        start.setHours(0, 0, 0, 0);
-        const offset = (start.getDay() + 6) % 7;
-        start.setDate(start.getDate() - offset);
-        return start;
-    }
-
-    function endOfWeek(date) {
-        const end = startOfWeek(date);
-        end.setDate(end.getDate() + 6);
-        return end;
-    }
-
-    function calendarPeriodRange(period) {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        if (period === 'next-week') {
-            const from = startOfWeek(today);
-            from.setDate(from.getDate() + 7);
-            return { from, to: endOfWeek(from) };
-        }
-        if (period === 'next-month') {
-            const from = new Date(today.getFullYear(), today.getMonth() + 1, 1);
-            const to = new Date(today.getFullYear(), today.getMonth() + 2, 0);
-            return { from, to };
-        }
-        return { from: today, to: endOfWeek(today) };
-    }
-
-    function setCalendarPeriod(period, options = {}) {
-        activeCalendarPeriod = period;
-        calendarPeriodButtons.forEach(button => button.classList.toggle('active', button.dataset.calendarPeriod === period));
-        if (period !== 'custom') {
-            const range = calendarPeriodRange(period);
-            if (calendarFromDate) calendarFromDate.value = dateInputValue(range.from);
-            if (calendarToDate) calendarToDate.value = dateInputValue(range.to);
-        }
-        calendarLoaded = false;
-        if (!options.silent && calendarPanel && !calendarPanel.hidden) loadEconomicCalendar(true);
-    }
-
-    function selectedCalendarCountries() {
-        return [...calendarCountryInputs]
-            .filter(input => input.checked)
-            .map(input => input.value)
-            .join(',');
-    }
-
-    function calendarQuery(force = false) {
-        const params = new URLSearchParams();
-        const countries = selectedCalendarCountries();
-        if (countries) params.set('countries', countries);
-        if (calendarFromDate?.value) params.set('from', calendarFromDate.value);
-        if (calendarToDate?.value) params.set('to', calendarToDate.value);
-        if (force) params.set('force', '1');
-        return params.toString();
-    }
-
-    function renderEconomicCalendar(events = []) {
-        if (!calendarContent) return;
-        if (!events.length) {
-            calendarContent.innerHTML = '<p class="watch-empty economic-calendar-empty">არჩეულ ფილტრებში მომავალი მაღალი მნიშვნელობის მოვლენა ვერ მოიძებნა.</p>';
-            return;
-        }
-
-        calendarContent.innerHTML = `
-            <div class="economic-calendar-table" role="table" aria-label="ეკონომიკური კალენდარი">
-                <div class="economic-calendar-row economic-calendar-row-head" role="row">
-                    <span>ქვეყანა</span>
-                    <span>დრო</span>
-                    <span>მოვლენა</span>
-                    <span>მნიშვნელობა</span>
-                    <span>Actual</span>
-                    <span>Forecast</span>
-                    <span>Previous</span>
-                </div>
-                ${events.map(event => `
-                    <div class="economic-calendar-row" role="row">
-                        <span>${calendarCountryHtml(event)}</span>
-                        <span>${escapeHtml(calendarDateLabel(event.dateTime, event.time))}</span>
-                        <span><strong>${escapeHtml(event.event)}</strong></span>
-                        <span>${escapeHtml(event.importance || '-')}</span>
-                        <span>${escapeHtml(event.actual || '-')}</span>
-                        <span>${escapeHtml(event.forecast || '-')}</span>
-                        <span>${escapeHtml(event.previous || '-')}</span>
-                    </div>
-                `).join('')}
-            </div>
-        `;
-    }
-
-    async function loadEconomicCalendar(force = false) {
-        if (!calendarContent || calendarLoading) return;
-        if (!selectedCalendarCountries()) {
-            calendarContent.innerHTML = '<p class="watch-empty economic-calendar-empty">აირჩიე მინიმუმ ერთი ქვეყანა.</p>';
-            return;
-        }
-        calendarLoading = true;
-        calendarContent.innerHTML = '<p class="watch-empty economic-calendar-loading">ეკონომიკური კალენდარი იტვირთება...</p>';
-        if (calendarRefreshBtn) calendarRefreshBtn.disabled = true;
-        try {
-            const data = await apiFetch(`/api/economic-calendar?${calendarQuery(force)}`);
-            renderEconomicCalendar(Array.isArray(data.events) ? data.events : []);
-            calendarLoaded = true;
-        } catch (error) {
-            calendarContent.innerHTML = `<p class="watch-empty economic-calendar-error">${escapeHtml(error.message || 'ეკონომიკური კალენდრის წამოღება ვერ მოხერხდა')}</p>`;
-        } finally {
-            calendarLoading = false;
-            if (calendarRefreshBtn) calendarRefreshBtn.disabled = false;
-        }
     }
 
     function parsePercent(value) {
@@ -1302,45 +1130,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         dropdown.hidden = true;
     }
 
-    setCalendarPeriod('current-week', { silent: true });
-
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
-            const target = tab.dataset.userTab;
             tabs.forEach(item => item.classList.toggle('active', item === tab));
-            watchPanel.hidden = target !== 'watchlist';
-            calendarPanel.hidden = target !== 'calendar';
-            if (searchArea) searchArea.hidden = target !== 'watchlist';
-            if (target === 'calendar') dropdown.hidden = true;
-            if (target === 'calendar' && !calendarLoaded) loadEconomicCalendar();
-        });
-    });
-
-    calendarRefreshBtn?.addEventListener('click', () => {
-        loadEconomicCalendar(true);
-    });
-
-    calendarPeriodButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            setCalendarPeriod(button.dataset.calendarPeriod || 'current-week');
-        });
-    });
-
-    calendarCountryInputs.forEach(input => {
-        input.addEventListener('change', () => {
-            calendarLoaded = false;
-            if (calendarPanel && !calendarPanel.hidden) loadEconomicCalendar(true);
-        });
-    });
-
-    [calendarFromDate, calendarToDate].forEach(input => {
-        input?.addEventListener('change', () => {
-            activeCalendarPeriod = 'custom';
-            calendarPeriodButtons.forEach(button => button.classList.remove('active'));
-            calendarLoaded = false;
-            if (calendarFromDate?.value && calendarToDate?.value && calendarPanel && !calendarPanel.hidden) {
-                loadEconomicCalendar(true);
-            }
+            watchPanel.hidden = false;
+            if (searchArea) searchArea.hidden = false;
         });
     });
 
