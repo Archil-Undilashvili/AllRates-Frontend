@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    const tabs = document.querySelectorAll('.user-side-tab');
     const watchPanel = document.getElementById('watchlistPanel');
     const categoryButtons = document.querySelectorAll('.watch-category-btn');
     const searchArea = document.querySelector('.watch-search-area');
@@ -1129,14 +1128,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         mergeLiveDataIntoWatchlist();
         dropdown.hidden = true;
     }
-
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            tabs.forEach(item => item.classList.toggle('active', item === tab));
-            watchPanel.hidden = false;
-            if (searchArea) searchArea.hidden = false;
-        });
-    });
 
     categoryButtons.forEach(button => {
         button.addEventListener('click', event => {

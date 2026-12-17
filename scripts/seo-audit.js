@@ -48,7 +48,7 @@ for (const url of urls) {
   if (canonical.replace(/\/$/, '') !== url.replace(/\/$/, '')) fail(`${file}: canonical mismatch (${canonical} vs ${url}).`);
   const expectedH1 = 1;
   if (h1Count !== expectedH1) fail(`${file}: expected ${expectedH1} H1, found ${h1Count}.`);
-  const calculatorPage = ['calculator.html', 'loan-calculator.html', 'loan-comparison.html', 'deposit-calculator.html', 'inflation-calculator.html'].includes(file);
+  const calculatorPage = ['calculator.html', 'loan-calculator.html', 'loan-comparison.html', 'deposit-calculator.html', 'inflation-calculator.html', 'create-dashboard.html'].includes(file);
   if (!html.includes('<!-- STATIC_HEADER_START -->') || (!calculatorPage && !html.includes('<!-- STATIC_FOOTER_START -->'))) fail(`${file}: static header/footer missing.`);
   if (calculatorPage && html.includes('allrates-footer')) fail(`${file}: calculator footer should be absent.`);
   if (linkCount < 12) warn(`${file}: only ${linkCount} crawlable links.`);

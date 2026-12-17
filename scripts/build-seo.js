@@ -407,7 +407,7 @@ function patchOtherPages() {
   for (const file of fs.readdirSync(ROOT).filter(name => name.endsWith('.html'))) {
     if (['index.html', 'rates.html', 'official.html', 'articles.html'].includes(file) || REDIRECTED_FILES.has(file)) continue;
     let html = injectSharedLayout(read(file));
-    if (['calculator.html', 'loan-calculator.html', 'loan-comparison.html', 'deposit-calculator.html', 'inflation-calculator.html'].includes(file)) {
+    if (['calculator.html', 'loan-calculator.html', 'loan-comparison.html', 'deposit-calculator.html', 'inflation-calculator.html', 'create-dashboard.html'].includes(file)) {
       html = html.replace(/<!-- STATIC_FOOTER_START -->[\s\S]*?<!-- STATIC_FOOTER_END -->/g, '');
     }
     if (['admin.html', 'create-dashboard.html'].includes(file) && !/<meta[^>]+name=["']robots["']/i.test(html)) {
