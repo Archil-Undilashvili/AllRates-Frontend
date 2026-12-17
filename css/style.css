@@ -7209,9 +7209,11 @@ body.articles-body {
 
 .articles-body .article-reader-poster {
     width: 100%;
+    max-width: 100%;
+    height: auto;
     display: block;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+    aspect-ratio: auto;
+    object-fit: contain;
     border-radius: 2px;
     margin-bottom: 22px;
     background: #eef2f7;
