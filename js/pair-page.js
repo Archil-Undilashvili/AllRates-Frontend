@@ -26,7 +26,7 @@
             if (value > 0.01) return value.toFixed(4);
             return value.toFixed(6);
         }
-        const precision = category === 'market' ? 3 : 4;
+        const precision = category === 'fuel' ? 2 : category === 'market' ? 3 : 4;
         return new Intl.NumberFormat('en-US', {minimumFractionDigits: precision, maximumFractionDigits: precision}).format(value);
     }
     const priceSummaryPlugin = {
@@ -180,14 +180,16 @@
             'EURUSD', 'GBPUSD', 'USDCHF', 'USDJPY', 'USDRUB', 'USDTRY', 'USDCNY',
             'USDILS', 'USDCAD', 'AUDUSD'
         ],
-        crypto: ['BTC', 'ETH', 'USDT', 'BNB', 'SOL', 'USDC', 'XRP', 'DOGE', 'TON', 'ADA']
+        crypto: ['BTC', 'ETH', 'USDT', 'BNB', 'SOL', 'USDC', 'XRP', 'DOGE', 'TON', 'ADA'],
+        fuel: []
     };
 
     const assetPeriods = {
         official: [[7, '1 კვირა'], [30, '1 თვე'], [90, '3 თვე'], [365, '1 წელი'], [1095, '3 წელი'], [1825, '5 წელი']],
         forex: [[7, '1 კვირა'], [30, '1 თვე'], [90, '3 თვე'], [365, '1 წელი'], [1095, '3 წელი'], [1825, '5 წელი']],
         crypto: [[7, '1 კვირა'], [30, '1 თვე'], [90, '3 თვე'], [365, '1 წელი'], [1095, '3 წელი'], [1825, '5 წელი']],
-        market: [[1, '1 დღე'], [3, '3 დღე'], [7, '1 კვირა'], [30, '1 თვე']]
+        market: [[1, '1 დღე'], [3, '3 დღე'], [7, '1 კვირა'], [30, '1 თვე']],
+        fuel: [[7, '1 კვირა'], [30, '1 თვე'], [90, '3 თვე'], [180, '6 თვე']]
     };
 
     const assetState = {
@@ -196,10 +198,52 @@
             official: pair.toUpperCase(),
             market: assetLists.market.includes(pair.toUpperCase()) ? pair.toUpperCase() : assetLists.market[0],
             forex: 'EURUSD',
-            crypto: 'BTC'
+            crypto: 'BTC',
+            fuel: 'MARKET-SUPER'
         },
-        periodByMarket: { official: 30, market: 1, forex: 30, crypto: 7 }
+        periodByMarket: { official: 30, market: 1, forex: 30, crypto: 7, fuel: 30 }
     };
+
+    // საწვავის ფასები: /api/gas/analytics აბრუნებს საბაზრო საშუალოებს და კომპანიების პროდუქტებს.
+    const FUEL_MAX_DAYS = 180;
+    const fuelSeries = new Map();
+    let fuelTask = null;
+
+    function ensureFuelData() {
+        if (fuelSeries.size) return Promise.resolve();
+        if (!fuelTask) {
+            fuelTask = fetch(`${apiBase}/api/gas/analytics?days=${FUEL_MAX_DAYS}`, { headers: { accept: 'application/json' } })
+                .then(async response => {
+                    const payload = await response.json().catch(() => ({}));
+                    if (!response.ok) throw new Error('საწვავის ფასების ისტორია დროებით მიუწვდომელია');
+                    (payload.series || []).forEach(item => {
+                        if (item && item.key && Array.isArray(item.points) && item.points.length) fuelSeries.set(String(item.key), item);
+                    });
+                    assetLists.fuel = [...fuelSeries.keys()];
+                    if (!assetLists.fuel.length) throw new Error('საწვავის ფასების ისტორია ჯერ არ არის');
+                })
+                .catch(error => { fuelTask = null; throw error; });
+        }
+        return fuelTask;
+    }
+
+    async function loadFuelHistory(key, days) {
+        await ensureFuelData();
+        const item = fuelSeries.get(String(key));
+        if (!item) throw new Error('არჩეული საწვავის ისტორია არ მოიძებნა');
+        const points = item.points.map(point => ({ timestamp: point.timestamp, rate: Number(point.price) }))
+            .filter(point => Number.isFinite(point.rate) && point.rate > 0);
+        if (!points.length) return points;
+        const latest = new Date(points[points.length - 1].timestamp).getTime();
+        const fromTime = latest - days * 24 * 60 * 60 * 1000;
+        return points.filter(point => new Date(point.timestamp).getTime() >= fromTime);
+    }
+
+    function fuelLabel(key) {
+        const item = fuelSeries.get(String(key));
+        if (!item) return null;
+        return item.group === 'market' ? `საშუალო · ${item.label}` : `${item.company} · ${item.label}`;
+    }
 
     function formatNumber(value) {
         const number = Number(value);
@@ -207,6 +251,8 @@
     }
 
     function formatPairLabel(value) {
+        const fuel = fuelLabel(value);
+        if (fuel) return fuel;
         const normalized = String(value || '').replace(/[^a-z]/gi, '').toUpperCase();
         return normalized.length === 6 ? `${normalized.slice(0, 3)}/${normalized.slice(3)}` : normalized;
     }
@@ -403,9 +449,9 @@
             { label: `${pairLabel} გაყიდვა`, data: points.map(point => point.sell), borderColor: '#fb7185', backgroundColor: 'rgba(251,113,133,.18)', fill: '+1', borderWidth: 2.2, pointRadius: points.length < 50 ? 2 : 0, pointHoverRadius: 5, tension: .35 },
             { label: `${pairLabel} ყიდვა`, data: points.map(point => point.buy), borderColor: '#34d399', backgroundColor: 'rgba(52,211,153,.10)', fill: false, borderWidth: 2.2, pointRadius: points.length < 50 ? 2 : 0, pointHoverRadius: 5, tension: .35 }
         ] : [
-            { label: pairLabel, data: points.map(point => point.rate), borderColor: isCrypto ? '#f59e0b' : chartType === 'forex' ? '#34d399' : '#38bdf8', backgroundColor: isCrypto ? 'rgba(245,158,11,.14)' : chartType === 'forex' ? 'rgba(52,211,153,.13)' : 'rgba(56,189,248,.14)', fill: true, borderWidth: 2.5, pointRadius: points.length < 20 ? 2 : 0, pointHoverRadius: 5, tension: .3 }
+            { label: pairLabel, data: points.map(point => point.rate), borderColor: isCrypto ? '#f59e0b' : chartType === 'fuel' ? '#f97316' : chartType === 'forex' ? '#34d399' : '#38bdf8', backgroundColor: isCrypto ? 'rgba(245,158,11,.14)' : chartType === 'fuel' ? 'rgba(249,115,22,.14)' : chartType === 'forex' ? 'rgba(52,211,153,.13)' : 'rgba(56,189,248,.14)', fill: true, borderWidth: 2.5, pointRadius: points.length < 20 ? 2 : 0, pointHoverRadius: 5, tension: chartType === 'fuel' ? 0 : .3, stepped: chartType === 'fuel' ? 'before' : false }
         ];
-        canvas.setAttribute('aria-label', `${pairLabel} კურსის გრაფიკი`);
+        canvas.setAttribute('aria-label', `${pairLabel} ${chartType === 'fuel' ? 'ფასის' : 'კურსის'} გრაფიკი`);
         chart = new Chart(canvas, {
             plugins: [priceSummaryPlugin],
             type: 'line', data: { labels: chartLabels(points, isMarket || isCrypto), datasets },
@@ -414,7 +460,7 @@
                 plugins: {
                     priceSummary: {category: chartType},
                     legend: { labels: { color: '#cbd5e1', usePointStyle: true, boxWidth: 10, font: { weight: '700' } } },
-                    tooltip: { callbacks: { label: context => `${context.dataset.label}: ${formatChartPrice(context.raw, chartType)}${chartType === 'official' ? ' GEL' : ''}` } }
+                    tooltip: { callbacks: { label: context => `${context.dataset.label}: ${formatChartPrice(context.raw, chartType)}${chartType === 'official' || chartType === 'fuel' ? ' GEL' : ''}` } }
                 },
                 scales: {
                     x: { ticks: { color: '#94a3b8', maxTicksLimit: isMarket ? 16 : 10 }, grid: { color: 'rgba(148,163,184,.10)' } },
@@ -441,6 +487,22 @@
         } catch (error) { setChartStatus(error.message, true); }
     }
 
+    function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    }
+
+    function syncAssetChartTitle() {
+        const title = document.getElementById('asset-chart-title-text');
+        if (title) title.textContent = assetState.market === 'fuel' ? 'ფასის დინამიკა' : 'კურსის დინამიკა';
+        // მობილურზე აქტიური ტაბი ხილვად არეში გადმოვიტანოთ
+        const tab = document.querySelector('.asset-chart-market-tab.active');
+        const row = tab && tab.closest('.asset-chart-market-tabs');
+        if (row && row.scrollWidth > row.clientWidth) {
+            const offset = tab.getBoundingClientRect().left - row.getBoundingClientRect().left;
+            if (offset < 0 || offset + tab.offsetWidth > row.clientWidth) row.scrollLeft += offset - 12;
+        }
+    }
+
     function closeAssetPairMenu() {
         const trigger = document.getElementById('asset-chart-pair-trigger');
         const menu = document.getElementById('asset-chart-pair-menu');
@@ -456,7 +518,20 @@
         const market = assetState.market;
         const selected = assetState.pairByMarket[market];
         label.textContent = formatPairLabel(selected);
-        menu.innerHTML = assetLists[market].map(item => `<button type="button" class="asset-pair-picker-option" role="option" data-value="${item}" aria-selected="${item === selected ? 'true' : 'false'}">${formatPairLabel(item)}</button>`).join('');
+        menu.classList.toggle('is-wide', market === 'fuel');
+        const option = item => `<button type="button" class="asset-pair-picker-option" role="option" data-value="${item}" aria-selected="${item === selected ? 'true' : 'false'}">${escapeHtml(market === 'fuel' ? fuelSeries.get(item)?.label || item : formatPairLabel(item))}</button>`;
+        if (market === 'fuel') {
+            const groups = [];
+            assetLists.fuel.forEach(item => {
+                const meta = fuelSeries.get(item);
+                const name = meta?.group === 'market' ? 'საბაზრო საშუალო' : meta?.company || '';
+                if (!groups.length || groups[groups.length - 1].name !== name) groups.push({ name, items: [] });
+                groups[groups.length - 1].items.push(item);
+            });
+            menu.innerHTML = groups.map(group => `<span class="asset-pair-picker-group" role="presentation">${escapeHtml(group.name)}</span>${group.items.map(option).join('')}`).join('');
+        } else {
+            menu.innerHTML = assetLists[market].map(option).join('');
+        }
         menu.querySelectorAll('.asset-pair-picker-option').forEach(option => {
             option.addEventListener('click', () => {
                 assetState.pairByMarket[market] = option.dataset.value;
@@ -503,7 +578,7 @@
         setChartStatus('მონაცემები იტვირთება…', true);
         destroyChart();
         try {
-            const loader = market === 'market' ? loadMarketHistory : market === 'crypto' ? loadCryptoHistory : loadNbgPairHistory;
+            const loader = market === 'market' ? loadMarketHistory : market === 'crypto' ? loadCryptoHistory : market === 'fuel' ? loadFuelHistory : loadNbgPairHistory;
             const [points, other] = await Promise.all([loader(selectedPair, days), useComparison ? loader(comparePair, days) : Promise.resolve(null)]);
             if (request !== chartRequest) return;
             if (points.length < 2) throw new Error('არჩეული პერიოდისთვის ისტორია არ მოიძებნა');
@@ -531,7 +606,7 @@
         card.style.width = viewportWidth > 1200 ? `${viewportWidth - 40}px` : '100%';
     }
 
-    function initAssetChart() {
+    async function initAssetChart() {
         const picker = document.querySelector('.asset-pair-picker');
         const trigger = document.getElementById('asset-chart-pair-trigger');
         const menu = document.getElementById('asset-chart-pair-menu');
@@ -542,6 +617,9 @@
         }
         const params = new URLSearchParams(search);
         const category = params.get('category');
+        if (category === 'fuel') {
+            try { await ensureFuelData(); } catch (_) {}
+        }
         const selectedAsset = String(params.get('asset') || '').toUpperCase();
         if (category === 'crypto' && /^[A-Z0-9]{2,20}$/.test(selectedAsset) && !assetLists.crypto.includes(selectedAsset)) {
             assetLists.crypto.push(selectedAsset);
@@ -586,8 +664,22 @@
             if (event.key === 'Escape') closeAssetPairMenu();
         });
         document.querySelectorAll('.asset-chart-market-tab').forEach(button => {
-            button.addEventListener('click', () => {
+            button.addEventListener('click', async () => {
                 assetState.market = button.dataset.market || 'official';
+                if (assetState.market === 'fuel') {
+                    document.querySelectorAll('.asset-chart-market-tab').forEach(item => {
+                        item.classList.toggle('active', item === button);
+                        item.setAttribute('aria-selected', item === button ? 'true' : 'false');
+                    });
+                    syncAssetChartTitle();
+                    setChartStatus('მონაცემები იტვირთება…', true);
+                    destroyChart();
+                    try { await ensureFuelData(); } catch (error) {
+                        if (assetState.market === 'fuel') setChartStatus(error.message, true);
+                        return;
+                    }
+                    if (assetState.market !== 'fuel') return;
+                }
                 if (!assetLists[assetState.market].includes(assetState.pairByMarket[assetState.market])) {
                     assetState.pairByMarket[assetState.market] = assetLists[assetState.market][0];
                 }
@@ -596,12 +688,14 @@
                     item.classList.toggle('active', active);
                     item.setAttribute('aria-selected', active ? 'true' : 'false');
                 });
+                syncAssetChartTitle();
                 populateAssetPairPicker();
                 closeAssetPairMenu();
                 renderAssetPeriods();
                 loadAssetChart();
             });
         });
+        syncAssetChartTitle();
         loadAssetChart();
     }
 
