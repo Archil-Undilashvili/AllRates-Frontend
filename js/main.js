@@ -1899,31 +1899,42 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
 
         const HOME_GAS_CATEGORIES = [
             {
+                key: 'super',
                 label: 'სუპერი',
                 icon: 'Logos/gas/categories/super.svg',
                 match: text => (text.includes('სუპერ') || text.includes('super')) && !text.includes('premium') && !text.includes('პრემიუმ')
             },
             {
+                key: 'premium',
                 label: 'პრემიუმი',
                 icon: 'Logos/gas/categories/premium.svg',
                 match: text => text.includes('პრემიუმ') || text.includes('premium') || text.includes('avangard')
             },
             {
+                key: 'regular',
                 label: 'რეგულარი',
                 icon: 'Logos/gas/categories/regular.svg',
                 match: text => text.includes('რეგულარ') || text.includes('regular')
             },
             {
+                key: 'diesel',
                 label: 'დიზელი',
                 icon: 'Logos/gas/categories/diesel.svg',
                 match: text => text.includes('დიზელ') || text.includes('diesel')
             },
             {
+                key: 'lpg',
                 label: 'თხევადი გაზი',
                 icon: 'Logos/gas/categories/lpg.svg',
                 match: text => (text.includes('lpg') || text.includes('თხევად') || text.includes('გაზი') || text.includes('აირი')) && !text.includes('ბუნებრივ')
             }
         ];
+
+        function getHomeGasAnalyticsHref(key) {
+            const normalized = String(key || '').toLowerCase();
+            if (!/^[a-z0-9-]{2,30}$/.test(normalized)) return '';
+            return `/analytics?category=fuel&amp;asset=MARKET-${normalized.toUpperCase()}&amp;days=30#asset-chart-title`;
+        }
 
         function getHomeGasPrimaryPrice(price) {
             if (price.standardPrice !== null && price.standardPrice !== undefined) return Number(price.standardPrice);
@@ -1965,11 +1976,15 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
                     ? companyBestPrices.reduce((sum, value) => sum + value, 0) / companyBestPrices.length
                     : null;
 
-                return { label: category.label, icon: category.icon, average };
+                return { key: category.key, label: category.label, icon: category.icon, average };
             });
 
-            container.innerHTML = rows.map(row => `
-                <div class="intl-rate-item home-gas-rate-item" data-market-search="${row.label.toLowerCase()}">
+            container.innerHTML = rows.map(row => {
+                const href = getHomeGasAnalyticsHref(row.key);
+                const tag = href ? 'a' : 'div';
+                const linkAttrs = href ? ` href="${href}" style="text-decoration:none;color:inherit"` : '';
+                return `
+                <${tag} class="intl-rate-item home-gas-rate-item${href ? ' forex-rate-link' : ''}"${linkAttrs} data-market-search="${row.label.toLowerCase()}">
                     <span class="intl-pair home-gas-pair">
                         <img src="${row.icon}" alt="" class="home-gas-category-icon" loading="eager" decoding="sync" fetchpriority="high">
                         <span>${row.label}</span>
@@ -1978,8 +1993,9 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
                         <span class="home-split-main">${row.average ? `${row.average.toFixed(2)} ₾` : '- - -'}</span>
                         <span class="home-split-change"></span>
                     </span>
-                </div>
-            `).join('');
+                </${tag}>
+            `;
+            }).join('');
         }
 
         function formatHomeGasChange(changePercent) {
@@ -2005,8 +2021,11 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
             container.innerHTML = categories.map(row => {
                 const average = Number(row.average);
                 const valueText = Number.isFinite(average) && average > 0 ? `${average.toFixed(2)} ₾` : '- - -';
+                const href = getHomeGasAnalyticsHref(row.key);
+                const tag = href ? 'a' : 'div';
+                const linkAttrs = href ? ` href="${href}" style="text-decoration:none;color:inherit"` : '';
                 return `
-                    <div class="intl-rate-item home-gas-rate-item" data-market-search="${String(row.label || '').toLowerCase()}">
+                    <${tag} class="intl-rate-item home-gas-rate-item${href ? ' forex-rate-link' : ''}"${linkAttrs} data-market-search="${String(row.label || '').toLowerCase()}">
                         <span class="intl-pair home-gas-pair">
                             <img src="${row.icon || `Logos/gas/categories/${row.key}.svg`}" alt="" class="home-gas-category-icon" loading="eager" decoding="sync" fetchpriority="high">
                             <span>${row.label}</span>
@@ -2015,7 +2034,7 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
                             <span class="home-split-main">${valueText}</span>
                             <span class="home-split-change">${formatHomeGasChange(row.changePercent)}</span>
                         </span>
-                    </div>
+                    </${tag}>
                 `;
             }).join('');
 
