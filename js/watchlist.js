@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', async () => {
     const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname) || window.location.protocol === 'file:';
-    const PROD_API = 'https://allrates-backend-api.onrender.com';
+    const PROD_API = 'https://allrates-backend.onrender.com';
     const apiOrigin = window.ALLRATES_API_ORIGIN || (isLocal ? 'http://localhost:3000' : PROD_API);
     const token = localStorage.getItem('token') || sessionStorage.getItem('token');
 

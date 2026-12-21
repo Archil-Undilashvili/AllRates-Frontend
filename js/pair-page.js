@@ -8,7 +8,7 @@
     const analyticsOnly = root.hasAttribute('data-analytics-page');
     const apiBase = ['localhost', '127.0.0.1'].includes(window.location.hostname)
         ? 'http://localhost:3000'
-        : 'https://allrates-backend-api.onrender.com';
+        : 'https://allrates-backend.onrender.com';
     const nbgApi = 'https://nbg.gov.ge/gw/api/ct/monetarypolicy/currencies/ka/json/';
     const digits = 4;
     let chart = null;

@@ -3,7 +3,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const OFFLINE = process.argv.includes('--offline');
-const MARKET_API = 'https://allrates-backend-api.onrender.com/api/rates/latest';
+const MARKET_API = 'https://allrates-backend.onrender.com/api/rates/latest';
 const NBG_API = 'https://nbg.gov.ge/gw/api/ct/monetarypolicy/currencies/ka/json/';
 const SNAPSHOT_FILE = path.join(ROOT, 'seo', 'rates-snapshot.json');
 const ARTICLE_DATA_FILE = path.join(ROOT, 'content', 'articles.json');

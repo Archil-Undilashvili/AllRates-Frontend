@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const isFilePreview = window.location.protocol === "file:";
     const isLocalServer = ["localhost", "127.0.0.1", ""].includes(window.location.hostname) || isFilePreview;
     const isLocalPreview = isLocalServer || isFilePreview;
-    const PROD_API_ORIGIN = "https://allrates-backend-api.onrender.com";
+    const PROD_API_ORIGIN = "https://allrates-backend.onrender.com";
     const apiOrigins = window.ALLRATES_API_ORIGIN
         ? [window.ALLRATES_API_ORIGIN]
         : (isLocalServer ? ["http://localhost:3000"] : [PROD_API_ORIGIN]);
