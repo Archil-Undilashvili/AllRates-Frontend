@@ -1933,7 +1933,7 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
         function getHomeGasAnalyticsHref(key) {
             const normalized = String(key || '').toLowerCase();
             if (!/^[a-z0-9-]{2,30}$/.test(normalized)) return '';
-            return `/analytics?category=fuel&amp;asset=MARKET-${normalized.toUpperCase()}&amp;days=30#asset-chart-title`;
+            return `/sawvavis-fasebi#gas-cat-${normalized}`;
         }
 
         function getHomeGasPrimaryPrice(price) {
