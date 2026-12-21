@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = process.env.ALLRATES_ROOT || path.resolve(__dirname, '..');
 const FILE = path.join(ROOT, 'seo/page-snapshot.json');
-const remote = 'https://allrates-backend-api.onrender.com';
+const remote = 'https://allrates-backend.onrender.com';
 // A local development backend may intentionally have its collectors disabled.
 // Use the live public source unless an explicit backend override is supplied.
 const backend = process.env.RATES_BACKEND_URL || remote;

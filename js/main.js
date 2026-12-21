@@ -44,19 +44,19 @@ function consumeInitialSnapshot(source) {
 }
 const API_SHEETS_DATA_URL = IS_LOCAL_FRONTEND
     ? '/api/spot-snapshot/sheets'
-    : 'https://allrates-backend-api.onrender.com/api/data';
+    : 'https://allrates-backend.onrender.com/api/data';
 const API_RATES_URL = IS_LOCAL_FRONTEND
     ? '/api/spot-snapshot/market'
-    : 'https://allrates-backend-api.onrender.com/api/rates/latest';
-const API_RATES_FALLBACK_URL = 'https://allrates-backend-api.onrender.com/api/rates/latest';
-const API_GAS_URL = 'https://allrates-backend-api.onrender.com/api/gas/latest';
+    : 'https://allrates-backend.onrender.com/api/rates/latest';
+const API_RATES_FALLBACK_URL = 'https://allrates-backend.onrender.com/api/rates/latest';
+const API_GAS_URL = 'https://allrates-backend.onrender.com/api/gas/latest';
 const API_GAS_SUMMARY_URL = IS_LOCAL_FRONTEND
     ? 'http://localhost:3000/api/gas/market-summary'
-    : 'https://allrates-backend-api.onrender.com/api/gas/market-summary';
-const API_GAS_SUMMARY_FALLBACK_URL = 'https://allrates-backend-api.onrender.com/api/gas/market-summary';
+    : 'https://allrates-backend.onrender.com/api/gas/market-summary';
+const API_GAS_SUMMARY_FALLBACK_URL = 'https://allrates-backend.onrender.com/api/gas/market-summary';
 const API_MARKET_HISTORY_URL = IS_LOCAL_FRONTEND
     ? 'http://localhost:3000/api/market-history'
-    : 'https://allrates-backend-api.onrender.com/api/market-history';
+    : 'https://allrates-backend.onrender.com/api/market-history';
 const HOME_MARKET_HISTORY_CACHE_KEY = 'allrates_home_market_history_latest_v1';
 const MARKET_DYNAMICS_CACHE_PREFIX = 'cachedMarketDynamics_v2';
 const NBG_CHART_CACHE_VERSION = 'v2';
@@ -136,7 +136,7 @@ async function fetchSheetsData() {
     if(initial)return initial;
     return fetchJsonWithFallback([
         API_SHEETS_DATA_URL,
-        IS_LOCAL_FRONTEND ? 'https://allrates-backend-api.onrender.com/api/data' : null
+        IS_LOCAL_FRONTEND ? 'https://allrates-backend.onrender.com/api/data' : null
     ]);
 }
 
