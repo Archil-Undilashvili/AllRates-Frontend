@@ -4078,6 +4078,46 @@ th {
             line-height: 1.25;
         }
 
+        .gas-price-mode {
+            display: flex;
+            width: fit-content;
+            gap: 4px;
+            margin: 12px auto 0;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--bg-color);
+        }
+
+        .gas-price-mode-btn {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: 6px;
+            padding: 7px 14px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.18s ease;
+        }
+
+        .gas-price-mode-btn:hover {
+            color: var(--text-main);
+        }
+
+        .gas-price-mode-btn.active {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .gas-price-mode-btn:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
         .gas-best-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -7092,6 +7132,15 @@ th.sortable.active-sort .sort-icon {
 @media (max-width: 420px) {
     .gas-best-panel {
         padding: 14px;
+    }
+
+    .gas-price-mode {
+        width: auto;
+    }
+
+    .gas-price-mode-btn {
+        flex: 1;
+        padding: 7px 8px;
     }
 
     .gas-best-row {
