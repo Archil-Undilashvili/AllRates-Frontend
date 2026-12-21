@@ -81,6 +81,10 @@
                 <p class="gas-section-eyebrow">საუკეთესო ფასები</p>
                 <h1 id="gas-best-title">საწვავის ფასები</h1>
             </div>
+            <div class="gas-price-mode" role="group" aria-label="ფასის ტიპი">
+                <button type="button" class="gas-price-mode-btn active" data-gas-mode="standard" aria-pressed="true">სტანდარტული</button>
+                <button type="button" class="gas-price-mode-btn" data-gas-mode="selfService" aria-pressed="false">თვითმომსახურება</button>
+            </div>
             <div id="gas-best-grid" class="gas-best-grid"></div>
         </article>
     </section>
@@ -160,9 +164,23 @@ const GAS_BEST_CATEGORIES = [
     {
         key: 'lpg',
         label: 'თხევადი გაზი',
-        match: text => (text.includes('lpg') || text.includes('თხევად') || text.includes('გაზი') || text.includes('აირი')) && !text.includes('ბუნებრივ')
+        match: text => (text.includes('lpg') || text.includes('თხევად') || text.includes('გაზი') || text.includes('აირი')) && !text.includes('ბუნებრივ') && !text.includes('cng')
     }
 ];
+
+// საერთო (კატეგორიების) ბლოკების გადამრთველი: სტანდარტული ან თვითმომსახურების ფასები.
+// კომპანიების ცალკე ბლოკები ამაზე არ არის დამოკიდებული.
+const GAS_PRICE_MODE_KEY = 'allrates_gas_price_mode';
+const GAS_PRICE_MODES = {
+    standard: { empty: 'ფასი ვერ მოიძებნა' },
+    selfService: { empty: 'თვითმომსახურების ფასი ვერ მოიძებნა' }
+};
+let gasPriceMode = 'standard';
+let gasLastRecords = [];
+try {
+    const savedMode = localStorage.getItem(GAS_PRICE_MODE_KEY);
+    if (GAS_PRICE_MODES[savedMode]) gasPriceMode = savedMode;
+} catch {}
 
 const GAS_COMPANY_META = new Map(GAS_COMPANIES.map(company => [company.key, company]));
 
@@ -238,7 +256,16 @@ function getProductText(price) {
     return `${price.product || ''} ${price.productEng || ''} ${price.code || ''} ${price.type || ''}`.toLowerCase();
 }
 
-function findCategoryGasPrices(records) {
+function isFallbackGasPrice(price) {
+    return Boolean(price && (price.fallback || (price.details && price.details.fallback)));
+}
+
+function getGasModePrice(price, mode) {
+    const value = mode === 'selfService' ? Number(price.selfServicePrice) : Number(getPrimaryPrice(price));
+    return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+function findCategoryGasPrices(records, mode = gasPriceMode) {
     return GAS_BEST_CATEGORIES.map(category => {
         const byCompany = new Map();
 
@@ -247,16 +274,15 @@ function findCategoryGasPrices(records) {
             const prices = Array.isArray(record.prices) ? record.prices : [];
 
             prices.forEach(price => {
-                if (!category.match(getProductText(price))) return;
+                if (isFallbackGasPrice(price) || !category.match(getProductText(price))) return;
 
-                const comparable = getBestComparablePrice(price);
-                if (!comparable) return;
+                const value = getGasModePrice(price, mode);
+                if (value === null) return;
 
                 const existing = byCompany.get(company.key);
-                if (!existing || comparable.value < existing.value) {
+                if (!existing || value < existing.value) {
                     byCompany.set(company.key, {
-                        value: comparable.value,
-                        priceType: comparable.label,
+                        value,
                         product: price.product || price.productEng || category.label,
                         rawProduct: Number(getPrimaryPrice(price)) > 0 ? (price.product || '') : '',
                         company
@@ -276,12 +302,14 @@ function renderBestPrices(records) {
     const bestGrid = document.getElementById('gas-best-grid');
     if (!bestGrid) return;
 
-    bestGrid.innerHTML = findCategoryGasPrices(records).map(category => {
+    gasLastRecords = Array.isArray(records) ? records : [];
+    bestGrid.dataset.mode = gasPriceMode;
+    bestGrid.innerHTML = findCategoryGasPrices(gasLastRecords, gasPriceMode).map(category => {
         if (!category.prices.length) {
             return `
                 <section class="gas-best-category-block" id="gas-cat-${category.key}">
                     <h2>${category.label}</h2>
-                    <div class="gas-best-empty">ფასი ვერ მოიძებნა</div>
+                    <div class="gas-best-empty">${GAS_PRICE_MODES[gasPriceMode].empty}</div>
                 </section>
             `;
         }
@@ -308,7 +336,6 @@ function renderBestPrices(records) {
                             </div>
                             <div class="gas-best-price">
                                 <strong>${formatGasPrice(entry.value)} ₾</strong>
-                                <span>${entry.priceType}</span>
                             </div>
                         </${tag}>
                     `;}).join('')}
@@ -317,6 +344,27 @@ function renderBestPrices(records) {
         `;
     }).join('');
 }
+
+function syncGasPriceModeButtons() {
+    document.querySelectorAll('.gas-price-mode-btn').forEach(button => {
+        const active = button.dataset.gasMode === gasPriceMode;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+}
+
+function setGasPriceMode(mode) {
+    if (!GAS_PRICE_MODES[mode] || mode === gasPriceMode) return;
+    gasPriceMode = mode;
+    try { localStorage.setItem(GAS_PRICE_MODE_KEY, mode); } catch {}
+    syncGasPriceModeButtons();
+    renderBestPrices(gasLastRecords);
+}
+
+document.querySelectorAll('.gas-price-mode-btn').forEach(button => {
+    button.addEventListener('click', () => setGasPriceMode(button.dataset.gasMode));
+});
+syncGasPriceModeButtons();
 
 function renderGasCompany(company, apiRecord) {
     const prices = Array.isArray(apiRecord && apiRecord.prices) ? apiRecord.prices : [];
