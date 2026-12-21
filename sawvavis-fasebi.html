@@ -166,6 +166,35 @@ const GAS_BEST_CATEGORIES = [
 
 const GAS_COMPANY_META = new Map(GAS_COMPANIES.map(company => [company.key, company]));
 
+// ანალიტიკის ბმულები. გასაღები ზუსტად ემთხვევა backend-ის /api/gas/analytics-ის key-ს (routes/gas.js: gasProductKey)
+function gasProductKey(company, productName) {
+    const name = String(productName || '').replace(/\s+/g, ' ').trim();
+    if (!company || !name) return '';
+    let hash = 5381;
+    const text = name.toLowerCase();
+    for (let i = 0; i < text.length; i++) hash = ((hash * 33) ^ text.charCodeAt(i)) >>> 0;
+    return `${String(company).toUpperCase().replace(/[^A-Z0-9]/g, '')}-${hash.toString(36).toUpperCase()}`;
+}
+
+function gasAnalyticsHref(assetKey) {
+    if (!/^[A-Z0-9-]{3,40}$/.test(assetKey || '')) return '';
+    return `/analytics?category=fuel&asset=${assetKey}&days=30#asset-chart-title`;
+}
+
+function gasProductHref(companyKey, productName) {
+    return gasAnalyticsHref(gasProductKey(companyKey, productName));
+}
+
+function scrollToGasCategoryFromHash() {
+    const id = decodeURIComponent((window.location.hash || '').slice(1));
+    if (!/^gas-cat-[a-z]+$/.test(id)) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.classList.add('is-targeted');
+    setTimeout(() => target.classList.remove('is-targeted'), 2200);
+}
+
 function formatGasPrice(value) {
     const number = Number(value);
     return Number.isFinite(number) ? number.toFixed(2) : '—';
@@ -229,6 +258,7 @@ function findCategoryGasPrices(records) {
                         value: comparable.value,
                         priceType: comparable.label,
                         product: price.product || price.productEng || category.label,
+                        rawProduct: Number(getPrimaryPrice(price)) > 0 ? (price.product || '') : '',
                         company
                     });
                 }
@@ -249,7 +279,7 @@ function renderBestPrices(records) {
     bestGrid.innerHTML = findCategoryGasPrices(records).map(category => {
         if (!category.prices.length) {
             return `
-                <section class="gas-best-category-block">
+                <section class="gas-best-category-block" id="gas-cat-${category.key}">
                     <h2>${category.label}</h2>
                     <div class="gas-best-empty">ფასი ვერ მოიძებნა</div>
                 </section>
@@ -257,11 +287,14 @@ function renderBestPrices(records) {
         }
 
         return `
-            <section class="gas-best-category-block">
-                <h2>${category.label}</h2>
+            <section class="gas-best-category-block" id="gas-cat-${category.key}">
+                <h2><a class="gas-category-link" href="${gasAnalyticsHref(`MARKET-${category.key.toUpperCase()}`)}" title="${category.label} — საშუალო ფასის დინამიკა">${category.label}<span class="gas-link-arrow" aria-hidden="true">↗</span></a></h2>
                 <div class="gas-best-rows">
-                    ${category.prices.map((entry, index) => `
-                        <div class="gas-best-row ${index === 0 ? 'is-best' : ''}">
+                    ${category.prices.map((entry, index) => {
+                        const href = gasProductHref(entry.company.key, entry.rawProduct);
+                        const tag = href ? 'a' : 'div';
+                        return `
+                        <${tag} class="gas-best-row ${index === 0 ? 'is-best' : ''}${href ? ' gas-row-link' : ''}"${href ? ` href="${href}" title="${entry.company.name} · ${entry.product} — ფასის დინამიკა"` : ''}>
                             <div class="gas-best-company-line">
                                 <span class="gas-best-rank">${index + 1}</span>
                                 <div class="gas-logo-box gas-best-logo">
@@ -277,8 +310,8 @@ function renderBestPrices(records) {
                                 <strong>${formatGasPrice(entry.value)} ₾</strong>
                                 <span>${entry.priceType}</span>
                             </div>
-                        </div>
-                    `).join('')}
+                        </${tag}>
+                    `;}).join('')}
                 </div>
             </section>
         `;
@@ -304,8 +337,10 @@ function renderGasCompany(company, apiRecord) {
             <div class="gas-products-list">
                 ${prices.length ? prices.map(price => {
                     const secondary = getSecondaryPrice(price);
+                    const href = Number(getPrimaryPrice(price)) > 0 ? gasProductHref(company.key, price.product) : '';
+                    const tag = href ? 'a' : 'div';
                     return `
-                        <div class="gas-product-row">
+                        <${tag} class="gas-product-row${href ? ' gas-row-link' : ''}"${href ? ` href="${href}" title="${company.name} · ${price.product} — ფასის დინამიკა"` : ''}>
                             <div class="gas-product-name">
                                 <strong>${price.product || price.productEng || 'პროდუქტი'}</strong>
                                 ${price.code ? `<span>${price.code}</span>` : ''}
@@ -315,7 +350,7 @@ function renderGasCompany(company, apiRecord) {
                                 ${secondary ? `<span>${secondary.label}: ${formatGasPrice(secondary.value)} ₾</span>` : ''}
                                 ${price.details && price.details.address ? `<span class="gas-product-address">${price.details.address}</span>` : ''}
                             </div>
-                        </div>
+                        </${tag}>
                     `;
                 }).join('') : '<div class="gas-empty-state">ფასები ჯერ არ არის ჩატვირთული.</div>'}
             </div>
@@ -341,6 +376,8 @@ function renderGasPageRecords(records) {
         .filter(Boolean)
         .sort()
         .pop();
+
+    requestAnimationFrame(scrollToGasCategoryFromHash);
 
     updatedLabel.textContent = latestDate
         ? `ბოლო განახლება: ${new Date(latestDate).toLocaleString('ka-GE', { timeZone: 'Asia/Tbilisi' })}`
