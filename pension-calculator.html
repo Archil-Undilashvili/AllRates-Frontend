@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com" rel="preconnect">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="shortcut icon" href="/favicon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon-192.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <title>საპენსიო კალკულატორი — გამოთვალე რა პენსიას მიიღებ | AllRates.ge</title>
+    <meta name="description" content="საპენსიო კალკულატორი: გამოთვალე დაგროვებითი და სახელმწიფო პენსია. საპენსიო ფონდის შენატანები 2%+2%+2%, პორტფელები, ინფლაცია და თვიური პენსია ხელზე და დღევანდელი ღირებულებით.">
+    <link rel="canonical" href="https://allrates.ge/pension-calculator">
+    <link data-source="/css/style.css" rel="stylesheet" href="/assets/optimized/style-fd9d0f7f80.min.css">
+    <link data-source="/css/pair-pages.css" rel="stylesheet" href="/assets/optimized/pair-pages-3319e42feb.min.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="საპენსიო კალკულატორი | AllRates.ge">
+    <meta property="og:description" content="გამოთვალე რა პენსიას მიიღებ: დაგროვებითი + სახელმწიფო პენსია, ხელზე და დღევანდელი ღირებულებით.">
+    <meta property="og:url" content="https://allrates.ge/pension-calculator">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"საპენსიო კალკულატორი","url":"https://allrates.ge/pension-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ka","offers":{"@type":"Offer","price":"0","priceCurrency":"GEL"},"description":"დაგროვებითი და სახელმწიფო პენსიის კალკულატორი საქართველოსთვის."}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"როგორ ითვლება დაგროვებითი პენსია?","acceptedAnswer":{"@type":"Answer","text":"თვიური პენსია = საპენსიო ანგარიშზე არსებული თანხა / სიცოცხლის მოსალოდნელი დარჩენილი თვეები (საქსტატის მონაცემით, სქესის მიხედვით). პენსია ყოველწლიურად გადაითვლება."}},{"@type":"Question","name":"რამდენია საპენსიო შენატანი?","acceptedAnswer":{"@type":"Answer","text":"დარიცხული ხელფასის 2% იხდის დასაქმებული, 2% დამსაქმებელი და 2% სახელმწიფო (სახელმწიფო — წლიური ხელფასის 24 000 ლარამდე 2%, 24 000–60 000 ლარზე 1%)."}},{"@type":"Question","name":"რამდენია სახელმწიფო პენსია 2027 წელს?","acceptedAnswer":{"@type":"Answer","text":"2027 წლის 1 იანვრიდან 70 წლამდე პირებისთვის 415 ლარი, 70 წლიდან 555 ლარი."}},{"@type":"Question","name":"როდის შეიძლება დაგროვებითი პენსიის ერთიანად აღება?","acceptedAnswer":{"@type":"Answer","text":"თუ თვიური დაგროვებითი პენსია საშუალო ხელფასის 10%-ს არ აღემატება, ან თუ საპენსიო ასაკამდე 5 წლით ადრე ან უფრო გვიან გაწევრიანდი სქემაში."}}]}</script>
+</head>
+<body class="loan-calculator-body">
+<!-- STATIC_HEADER_START -->
+<div class="site-header">
+    <nav class="site-nav" aria-label="მთავარი ნავიგაცია">
+        <a href="/" class="site-brand" aria-label="AllRates.ge მთავარი გვერდი">
+            <span class="site-brand-main">
+                <svg class="site-logo" width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs><lineargradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f97316" /><stop offset="50%" stop-color="#a855f7" /><stop offset="100%" stop-color="#0ea5e9" /></lineargradient></defs>
+                    <path d="M 50 12 A 38 38 0 0 1 87.6 30 L 98 30 L 78 55 L 58 30 L 70 30 A 24 24 0 0 0 30 30 L 16 14 A 38 38 0 0 1 50 12 Z" fill="url(#logoGrad)" />
+                    <path d="M 50 88 A 38 38 0 0 1 12.4 70 L 2 70 L 22 45 L 42 70 L 30 70 A 24 24 0 0 0 70 70 L 84 86 A 38 38 0 0 1 50 88 Z" fill="url(#logoGrad)" />
+                </svg>
+                <span class="site-brand-text">AllRates<span>.ge</span><span class="site-beta-label">(Beta)</span></span>
+            </span>
+            <span class="site-brand-tagline">ბიზნეს და საბანკო პლატფორმა</span>
+        </a>
+        <button class="mobile-menu-toggle" type="button" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="site-nav-links"><span></span><span></span><span></span></button>
+        <div class="site-nav-links" id="site-nav-links">
+            <a href="/" class="nav-link" data-page="index"><svg class="nav-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5 10.5V20h5v-5h4v5h5v-9.5" /></svg>მთავარი</a>
+            <a href="/rates" class="nav-link nav-link-with-note" data-page="rates"><svg class="nav-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11" /><path d="M7 17h11" /><path d="m15 4 3 3-3 3" /><path d="m10 14-3 3 3 3" /></svg>შეადარე კურსები <span>საუკეთესო კურსი</span></a>
+            <a href="/sawvavis-fasebi" class="nav-link nav-link-gas" data-page="sawvavis-fasebi"><svg class="nav-gas-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2Z" /><path d="M8 6h5v5H8V6Z" /></svg>საწვავის ფასები</a>
+            <a href="/analytics" class="nav-link" data-page="analytics"><svg class="nav-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 3 5-7" /></svg>ანალიტიკა</a>
+            <div class="nav-dropdown nav-calculators">
+                <button class="nav-link nav-dropdown-toggle" type="button" data-page="calculators" aria-expanded="false"><svg class="nav-link-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01" /></svg>კალკულატორები<svg class="nav-dropdown-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></button>
+                <div class="nav-dropdown-menu" role="menu"><a href="/calculator" class="nav-dropdown-item" data-page="calculator" role="menuitem">კონვერტაციის კალკულატორი</a><a href="/loan-calculator" class="nav-dropdown-item" data-page="loan-calculator" role="menuitem">სესხის კალკულატორი</a><a href="/loan-comparison" class="nav-dropdown-item" data-page="loan-comparison" role="menuitem">სესხების შედარება</a><a href="/deposit-calculator" class="nav-dropdown-item" data-page="deposit-calculator" role="menuitem">დეპოზიტის კალკულატორი</a><a href="/inflation-calculator" class="nav-dropdown-item" data-page="inflation-calculator" role="menuitem">ინფლაციის კალკულატორი</a></div>
+            </div>
+            <a href="/official" class="nav-link nav-link-with-note" data-page="official"><img src="/Logos/nbg_logo_cropped.png" alt="" class="nav-link-logo">ოფიციალური კურსები <span class="nav-download-note">ჩამოტვირთე XLS</span></a>
+            <a href="/articles" class="nav-link" data-page="articles"><svg class="nav-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z" /><path d="M8 12h8M8 16h8" /></svg>სტატიები</a>
+            <a href="/about" class="nav-link" data-page="about"><svg class="nav-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5" /><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3.5 3.5 0 0 1 0 7M18 15a5 5 0 0 1 3 5" /></svg>ჩვენს შესახებ</a>
+            <a href="/contact" class="nav-link" data-page="contact"><svg class="nav-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>კონტაქტი</a>
+            <button id="authBtn" class="auth-nav-btn">ავტორიზაცია</button>
+        </div>
+    </nav>
+</div>
+<script src="/js/auth.js?v=4"></script>
+<script defer data-source="/js/header-controller.js" src="/assets/optimized/header-controller-3cb5f1001e.min.js"></script>
+
+<!-- STATIC_HEADER_END -->
+<main class="loan-calculator-page pension-page">
+  <section class="loan-shell" aria-labelledby="pension-title">
+    <div class="loan-header">
+      <h1 id="pension-title">საპენსიო კალკულატორი</h1>
+    </div>
+
+    <div class="pension-layout">
+      <!-- INPUTS -->
+      <form class="loan-form pension-form" id="pension-form" onsubmit="return false">
+        <fieldset>
+          <legend>შენ შესახებ</legend>
+          <div class="pension-seg" id="sexSeg">
+            <button type="button" data-v="m" class="active">კაცი</button>
+            <button type="button" data-v="f">ქალი</button>
+          </div>
+          <div class="row2">
+            <label><span>ასაკი</span><input id="age" type="number" min="18" max="70" value="30"></label>
+            <label><span>პენსიაზე გასვლა</span><input id="retAge" type="number" min="50" max="75" value="65"></label>
+          </div>
+          <div class="hint" id="retNote"></div>
+          <label><span>დასაქმების ტიპი</span>
+            <select id="empType">
+              <option value="emp">დაქირავებით დასაქმებული</option>
+              <option value="self">თვითდასაქმებული</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>ხელფასი და დანაზოგი</legend>
+          <label><span>თვიური დარიცხული (ბრუტო) ხელფასი</span><input id="salary" type="number" min="0" step="50" value="2000"></label>
+          <label><span>ხელფასის წლიური ზრდა, %</span><input id="growth" type="number" step="0.5" value="5"></label>
+          <label><span>უკვე დაგროვებული თანხა</span><input id="balance" type="number" min="0" step="100" value="0"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>პორტფელი და წლიური ამონაგები</legend>
+          <div class="pension-seg" id="portSeg">
+            <button type="button" data-v="cons">კონსერვ.</button>
+            <button type="button" data-v="bal" class="active">დაბალანს.</button>
+            <button type="button" data-v="dyn">დინამიკ.</button>
+          </div>
+          <div class="row3">
+            <label><span>კონსერვ., %</span><input id="rCons" type="number" step="0.5" value="6"></label>
+            <label><span>დაბალანს., %</span><input id="rBal" type="number" step="0.5" value="8"></label>
+            <label><span>დინამიკ., %</span><input id="rDyn" type="number" step="0.5" value="10"></label>
+          </div>
+          <label><span>ამონაგები პენსიაზე ყოფნისას, %</span><input id="rPay" type="number" step="0.5" value="6"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>სხვა დაშვებები</legend>
+          <label><span>ინფლაცია წელიწადში, %</span><input id="infl" type="number" step="0.5" value="3"></label>
+          <label class="pension-check"><input id="incState" type="checkbox" checked><span>სახელმწიფო პენსიის ჩათვლით</span></label>
+          <label class="pension-check"><input id="mountain" type="checkbox"><span>მაღალმთიანი დასახლება (+20%)</span></label>
+        </fieldset>
+      </form>
+
+      <!-- RESULTS -->
+      <div class="pension-results">
+        <section class="pension-card">
+          <h2>შედეგი <small id="portName"></small></h2>
+          <div class="pension-hero">
+            <div class="pension-main-figure">
+              <div class="label">ყოველთვიური პენსია (პირველი წელი)</div>
+              <div class="value" id="kTotal">-</div>
+              <div class="today" id="kTotalReal"></div>
+              <div class="pension-split">
+                <div><span>დაგროვებითი</span><strong id="kFunded">-</strong><em id="kFundedReal"></em></div>
+                <div><span>სახელმწიფო</span><strong id="kState">-</strong><em id="kStateReal"></em></div>
+              </div>
+            </div>
+            <div style="display:grid; gap:10px; align-content:start">
+              <p class="pension-explain" id="explain"></p>
+              <p class="pension-explain" id="kRepl"></p>
+              <p class="pension-note" id="lumpNote"></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="pension-acc" id="kAcc" aria-label="როგორ დაგროვდება თანხა საპენსიო ანგარიშზე"></div>
+        </section>
+
+        <section class="pension-card">
+          <div class="pension-chart-head">
+            <h2>ანგარიშის ზრდა <small>დღევანდელი ღირებულებით</small></h2>
+            <div class="loan-chart-legend">
+              <span><i style="background:#38bdf8"></i>ანგარიშზე თანხა</span>
+              <span><i style="background:#f59e0b"></i>შენატანები</span>
+              <span><i style="background:#34d399"></i>თვიური პენსია</span>
+            </div>
+          </div>
+          <div class="pension-chart-wrap">
+            <canvas id="pension-chart" role="img" aria-label="საპენსიო ანგარიშის ზრდის გრაფიკი"></canvas>
+            <div class="pension-tip" id="pension-tip" hidden></div>
+          </div>
+        </section>
+
+        <section class="pension-card">
+          <h2>რას იხდი ახლა თვეში</h2>
+          <div class="pension-cost" id="costRow"></div>
+          <p class="pension-note" id="costNote"></p>
+        </section>
+
+        <div class="pension-two">
+          <section class="loan-table-card">
+            <div class="loan-table-head"><h2>პორტფელების შედარება</h2><p class="tbl-hint"><span class="today-c">მწვანე</span> — დღევანდელი ღირებ.</p></div>
+            <div class="loan-table-wrap"><table class="loan-table" id="portTable"></table></div>
+          </section>
+          <section class="loan-table-card">
+            <div class="loan-table-head"><h2>პენსიაზე გასვლის ასაკი</h2><p class="tbl-hint"><span class="today-c">მწვანე</span> — დღევანდელი ღირებ.</p></div>
+            <div class="loan-table-wrap"><table class="loan-table" id="ageTable"></table></div>
+          </section>
+        </div>
+
+        <section class="loan-table-card">
+          <div class="loan-table-head">
+            <div>
+              <h2>პენსია ასაკის მიხედვით</h2>
+            </div>
+            <p class="tbl-hint"><span class="today-c">მწვანე</span> — დღევანდელი ღირებ.</p>
+          </div>
+          <div class="loan-table-wrap"><table class="loan-table" id="payTable"></table></div>
+        </section>
+
+        <details class="pension-card pension-details">
+          <summary>დაგროვება წლების მიხედვით</summary>
+          <div class="loan-table-wrap"><table class="loan-table" id="yearTable"></table></div>
+        </details>
+
+        <details class="pension-card pension-details" id="kak-itvleba">
+          <summary>როგორ ითვლება</summary>
+          <div class="pension-method">
+            <h2>საპენსიო კალკულატორი — როგორ ითვლება პენსია საქართველოში</h2>
+            <p><b>საპენსიო კალკულატორი</b> გეხმარება გამოთვალო, რა პენსიას მიიღებ საპენსიო ასაკში. ის ითვლის ორივე ნაწილს: <b>დაგროვებით პენსიას</b>, რომელიც საქართველოს საპენსიო ფონდში, შენს ინდივიდუალურ საპენსიო ანგარიშზე გროვდება, და <b>სახელმწიფო (ასაკობრივ) პენსიას</b>. შეიყვანე ასაკი, ხელფასი და პორტფელი — პენსიის კალკულატორი გაჩვენებს თვიურ პენსიას როგორც ხელზე ასაღებ თანხას, ისე დღევანდელი ღირებულებით.</p>
+
+            <h3>საპენსიო შენატანები: 2% + 2% + 2%</h3>
+            <p>დაგროვებით საპენსიო სქემაში ყოველთვიურად ირიცხება დარიცხული ხელფასის 6%: <b>2% დასაქმებულის</b>, <b>2% დამსაქმებლის</b> და <b>2% სახელმწიფოს</b> საპენსიო შენატანი. სახელმწიფო 2%-ს რიცხავს წლიური ხელფასის 24 000 ლარამდე, 1%-ს — 24 000-დან 60 000 ლარამდე ნაწილზე, 60 000 ლარის ზემოთ კი შენატანს აღარ აკეთებს. თვითდასაქმებული საპენსიო ანგარიშზე თავად რიცხავს შემოსავლის 4%-ს, სახელმწიფო კი დამატებით 2%-ს.</p>
+            <p>შენი 2%-იანი საპენსიო შენატანი საშემოსავლო გადასახადით (20%) არ იბეგრება, ამიტომ ხელზე ასაღები ხელფასი სინამდვილეში მხოლოდ 1.6%-ით მცირდება, ანგარიშზე კი ხელფასის 6% ირიცხება.</p>
+
+            <h3>რამდენ პენსიას მივიღებ — დაგროვებითი პენსიის ფორმულა</h3>
+            <p>საპენსიო ასაკის მიღწევისას დაგროვებული თანხა ყოველთვიურად გაიცემა (პროგრამული გატანა). <b>თვიური პენსია = საპენსიო ანგარიშზე არსებული თანხა / სიცოცხლის მოსალოდნელი დარჩენილი თვეები</b>. დარჩენილი სიცოცხლე აიღება საქსტატის მონაცემით, სქესის მიხედვით, და პენსია ყოველწლიურად გადაითვლება. ამ დროს დარჩენილი თანხა კვლავ ინვესტირებულია და შემოსავალს იძლევა.</p>
+
+            <h3>საპენსიო ასაკი საქართველოში</h3>
+            <p>საპენსიო ასაკი კაცებისთვის 65 წელია, ქალებისთვის — 60. დაგროვებითი პენსიის აღება შეიძლება ამ ასაკიდან ან მოგვიანებით; რაც უფრო გვიან გახვალ პენსიაზე, მით მეტი დაგროვდება და მით მაღალი იქნება თვიური პენსია.</p>
+
+            <h3>სახელმწიფო პენსიის ოდენობა</h3>
+            <p>2027 წლის 1 იანვრიდან სახელმწიფო ასაკობრივი პენსია 70 წლამდე პირებისთვის 415 ლარია, 70 წლიდან — 555 ლარი; მაღალმთიან დასახლებაში მცხოვრებლებს 20%-იანი დანამატი ეკუთვნით. სახელმწიფო პენსია დაგროვებითი პენსიისგან დამოუკიდებლად გაიცემა — ორივე ერთად მიიღება. კალკულატორში დაშვებულია, რომ სახელმწიფო პენსია ინფლაციის ტოლად ინდექსირდება.</p>
+
+            <h3>საპენსიო ფონდის პორტფელები</h3>
+            <p>საპენსიო ფონდში მონაწილეს შეუძლია აირჩიოს რისკის დონე: <b>კონსერვატიული</b>, <b>დაბალანსებული</b> ან <b>დინამიკური</b> პორტფელი. დინამიკურს გრძელვადიან პერსპექტივაში მეტი ამონაგების პოტენციალი აქვს, მაგრამ მეტი რყევაც; კონსერვატიული უფრო სტაბილურია. კალკულატორში სამივე პორტფელი ერთად შეგიძლია შეადარო.</p>
+
+            <h3>დაგროვებითი პენსიის ერთიანად გატანა</h3>
+            <p>მთლიანი თანხის ერთიანად აღება შესაძლებელია, თუ თვიური დაგროვებითი პენსია საშუალო ხელფასის 10%-ს არ აღემატება (სქესის მიხედვით), ან თუ საპენსიო სქემაში საპენსიო ასაკამდე 5 წლით ადრე ან უფრო გვიან გაწევრიანდი. ალტერნატივაა სადაზღვევო ანუიტეტის შეძენა. მონაწილის გარდაცვალების შემთხვევაში საპენსიო ანგარიშზე დაგროვებული თანხა მემკვიდრეობით გადადის.</p>
+
+            <h3>რას ნიშნავს „დღევანდელი ღირებულებით“</h3>
+            <p>ინფლაციის გამო მომავალში ლარის მსყიდველობითი ძალა ნაკლები იქნება. ამიტომ კალკულატორი ყველა თანხას ორნაირად აჩვენებს: რამდენს აიღებ ხელზე იმ დროს და რამდენის ყიდვა შეიძლებოდა ამ თანხით დღეს (დღევანდელი ღირებულება).</p>
+
+            <h3>ხშირად დასმული კითხვები</h3>
+            <p><b>როგორ გავიგო, რამდენი მაქვს დაგროვებული საპენსიო ანგარიშზე?</b> დაგროვებული თანხა ჩანს საპენსიო ფონდის პირად გვერდზე my.pensions.ge — შეიყვანე ის ველში „უკვე დაგროვებული თანხა“.</p>
+            <p><b>სავალდებულოა თუ არა დაგროვებითი საპენსიო სქემა?</b> სქემა სავალდებულოა დასაქმებულებისთვის, ვისაც 2018 წლის 6 აგვისტოსთვის კაცის შემთხვევაში 60, ქალის შემთხვევაში 55 წელი ჯერ არ ჰქონდა შესრულებული; თვითდასაქმებულებისთვის მონაწილეობა ნებაყოფილობითია.</p>
+            <p><b>რამდენად ზუსტია შედეგი?</b> საპენსიო კალკულატორი პროგნოზს აკეთებს შენ მიერ არჩეული ამონაგების, ხელფასის ზრდისა და ინფლაციის დაშვებებით. რეალური ამონაგები, ხელფასი და კანონმდებლობა შეიძლება შეიცვალოს, ამიტომ შედეგი ორიენტირია და არა გარანტია.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/pension-calculator.js"></script>
+</body>
+</html>

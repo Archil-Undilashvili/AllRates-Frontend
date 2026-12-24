@@ -383,7 +383,7 @@ function articleCollection(articles) {
 }
 
 function generateFooterNavigation(articles) {
-  const pages = [['/', 'მთავარი'], ['/analytics', 'ანალიტიკა'], ['/rates', 'შეადარე კურსები'], ['/official', 'ოფიციალური კურსები'], ['/sawvavis-fasebi', 'საწვავის ფასები'], ['/articles', 'სტატიები'], ['/calculator', 'ვალუტის კალკულატორი'], ['/loan-calculator', 'სესხის კალკულატორი'], ['/loan-comparison', 'სესხების შედარება'], ['/deposit-calculator', 'დეპოზიტის კალკულატორი'], ['/inflation-calculator', 'ინფლაციის კალკულატორი'], ['/api', 'API'], ['/about', 'ჩვენს შესახებ'], ['/contact', 'კონტაქტი']];
+  const pages = [['/', 'მთავარი'], ['/analytics', 'ანალიტიკა'], ['/rates', 'შეადარე კურსები'], ['/official', 'ოფიციალური კურსები'], ['/sawvavis-fasebi', 'საწვავის ფასები'], ['/articles', 'სტატიები'], ['/calculator', 'ვალუტის კალკულატორი'], ['/loan-calculator', 'სესხის კალკულატორი'], ['/loan-comparison', 'სესხების შედარება'], ['/deposit-calculator', 'დეპოზიტის კალკულატორი'], ['/inflation-calculator', 'ინფლაციის კალკულატორი'], ['/pension-calculator', 'საპენსიო კალკულატორი'], ['/api', 'API'], ['/about', 'ჩვენს შესახებ'], ['/contact', 'კონტაქტი']];
   const list = items => `<ul>${items.map(([url, label]) => `<li><a href="${url}">${escapeHtml(label)}</a></li>`).join('')}</ul>`;
   const group = (label, items) => `<details class="footer-page-group"><summary>${label}</summary>${list(items)}</details>`;
   const pairs = Object.values(PAIRS);
@@ -410,7 +410,7 @@ function patchOtherPages() {
   for (const file of fs.readdirSync(ROOT).filter(name => name.endsWith('.html'))) {
     if (['index.html', 'rates.html', 'official.html', 'articles.html'].includes(file) || REDIRECTED_FILES.has(file)) continue;
     let html = injectSharedLayout(read(file));
-    if (['calculator.html', 'loan-calculator.html', 'loan-comparison.html', 'deposit-calculator.html', 'inflation-calculator.html', 'create-dashboard.html'].includes(file)) {
+    if (['calculator.html', 'loan-calculator.html', 'loan-comparison.html', 'deposit-calculator.html', 'inflation-calculator.html', 'pension-calculator.html', 'create-dashboard.html'].includes(file)) {
       html = html.replace(/<!-- STATIC_FOOTER_START -->[\s\S]*?<!-- STATIC_FOOTER_END -->/g, '');
     }
     if (['admin.html', 'create-dashboard.html'].includes(file) && !/<meta[^>]+name=["']robots["']/i.test(html)) {
@@ -431,7 +431,7 @@ function generatePairPages(snapshot) {
 
 function generateSitemap(snapshot, articles) {
   const lastmod = snapshot.generatedAt.slice(0, 10);
-  const staticUrls = ['/', '/analytics', '/about', '/rates', '/calculator', '/loan-calculator', '/loan-comparison', '/deposit-calculator', '/inflation-calculator', '/official', '/articles', '/sawvavis-fasebi', '/api', '/contact'];
+  const staticUrls = ['/', '/analytics', '/about', '/rates', '/calculator', '/loan-calculator', '/loan-comparison', '/deposit-calculator', '/inflation-calculator', '/pension-calculator', '/official', '/articles', '/sawvavis-fasebi', '/api', '/contact'];
   const urls = [
     ...staticUrls.map(url => ({ url, changefreq: ['/', '/rates', '/official'].includes(url) ? 'hourly' : 'monthly', priority: url === '/' ? '1.0' : '0.7' })),
     ...Object.values(PAIRS).flatMap(meta => ([
