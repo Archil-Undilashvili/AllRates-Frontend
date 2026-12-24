@@ -26,6 +26,7 @@
 /loan-calculator.html       /loan-calculator          301!
 /loan-comparison.html       /loan-comparison          301!
 /deposit-calculator.html    /deposit-calculator       301!
+/pension-calculator.html    /pension-calculator       301!
 /inflation-calculator.html  /inflation-calculator     301!
 /official.html              /official                 301!
 /articles.html              /articles                 301!
@@ -91,6 +92,7 @@
 /loan-calculator          /loan-calculator.html       200
 /loan-comparison          /loan-comparison.html       200
 /deposit-calculator       /deposit-calculator.html    200
+/pension-calculator       /pension-calculator.html    200
 /inflation-calculator     /inflation-calculator.html  200
 /official                 /official.html              200
 /articles                 /articles.html              200

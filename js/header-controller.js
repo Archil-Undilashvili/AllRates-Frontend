@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (target === page || target === firstSegment) link.classList.add('active');
     });
 
-    if (['calculator', 'loan-calculator', 'loan-comparison', 'deposit-calculator', 'inflation-calculator'].includes(page)) {
+    if (['calculator', 'loan-calculator', 'loan-comparison', 'deposit-calculator', 'inflation-calculator', 'pension-calculator'].includes(page)) {
         document.querySelector('.nav-dropdown-toggle[data-page="calculators"]')?.classList.add('active');
     }
 
