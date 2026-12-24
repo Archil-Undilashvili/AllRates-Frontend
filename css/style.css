@@ -5770,6 +5770,10 @@ th.sortable.active-sort .sort-icon {
     .site-nav-links .nav-gas-icon,
     .site-nav-links .nav-link-logo { width: 18px; height: 18px; }
     .site-nav-links > .auth-nav-btn { font-size: 11px; padding: 7px 9px; white-space: nowrap; }
+    /* დიდ ეკრანზე მენიუ ლოგოს მარჯვნივ მთელ სიგანეს იყენებს */
+    .site-nav-links { flex: 1 1 auto; justify-content: space-between; margin-left: clamp(24px, 3vw, 72px); }
+    /* უხილავი „ხიდი“ ღილაკსა და ჩამოსაშლელ სიას შორის, რომ მაუსის გადატანისას სია არ დაიხუროს */
+    .nav-dropdown-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
 }
 @media (min-width: 1200px) and (max-width: 1299px) {
     .site-nav-links { gap: 5px; }
