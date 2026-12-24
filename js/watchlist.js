@@ -530,8 +530,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    function formatOfficialUnit(value) {
+        const n = Number(value);
+        if (!Number.isFinite(n)) return '';
+        return n >= 1 ? n.toFixed(4) : Number(n.toPrecision(4)).toString();
+    }
+
     function applyOfficialCache(flash = false) {
         const cached = parseJsonCache(MAIN_CACHE_KEYS.official);
+        if (!cached?.unitRates) return;
         const updates = new Map();
         if (Array.isArray(cached?.officialRates)) {
             cached.officialRates.forEach(rate => {
@@ -539,7 +546,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const value = Number(rate.rate ?? rate.value);
                 const changeValue = parsePercent(rate.change ?? rate.changePercent);
                 const update = {
-                    value: Number.isFinite(value) ? value.toFixed(4) : String(rate.value || ''),
+                    value: Number.isFinite(value) ? formatOfficialUnit(value) : String(rate.value || ''),
                     change: Number.isFinite(changeValue) ? `${changeValue > 0 ? '+' : ''}${changeValue.toFixed(2)}%` : String(rate.change || '')
                 };
                 if (update.change) {
@@ -554,7 +561,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         } else {
             ['USD', 'EUR', 'GBP', 'CHF', 'RUB', 'TRY', 'CNY', 'AMD', 'AZN', 'ILS'].forEach(code => {
                 const value = Number(cached?.[code.toLowerCase()]);
-                if (Number.isFinite(value)) updates.set(itemId('official', code), { value: value.toFixed(4) });
+                if (Number.isFinite(value)) updates.set(itemId('official', code), { value: formatOfficialUnit(value) });
             });
         }
         updateCategoryItems('official', updates, flash);
@@ -887,14 +894,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         categories.official = (current?.[0]?.currencies || [])
             .filter(item => item.code && Number.isFinite(Number(item.rate)))
             .map(item => {
-                const change = pct(item.rate, previousMap.get(item.code)?.rate);
+                const prev = previousMap.get(item.code);
+                const change = pct(Number(item.rate) / (Number(item.quantity || 1) || 1), prev ? Number(prev.rate) / (Number(prev.quantity || 1) || 1) : undefined);
                 return normalizeItem({
                     id: itemId('official', item.code),
                     category: 'official',
                     title: `${item.code} / GEL`,
                     subtitle: currencyMeta[item.code]?.title || item.name || 'ოფიციალური კურსი',
                     logo: flagSrc(item.code),
-                    value: Number(item.rate).toFixed(4),
+                    value: formatOfficialUnit(Number(item.rate) / (Number(item.quantity || 1) || 1)),
                     change: change.text,
                     changeClass: change.cls,
                     search: `${item.code} ${item.name || ''} ოფიციალური ეროვნული ბანკი`

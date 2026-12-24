@@ -1448,6 +1448,9 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
         function getHomeOfficialRate(currency) {
             try {
                 const cachedNBG = JSON.parse(localStorage.getItem('cachedNBGData') || '{}');
+                const unit = Number(cachedNBG.marketOfficialRates?.[currency]);
+                if (Number.isFinite(unit) && unit > 0) return unit;
+                if (!cachedNBG.unitRates) return NaN;
                 const direct = Number(cachedNBG[String(currency).toLowerCase()]);
                 if (Number.isFinite(direct) && direct > 0) return direct;
                 const item = Array.isArray(cachedNBG.officialRates)
@@ -2196,6 +2199,19 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
             ZAR: 'za'
         };
 
+        // ეროვნული ბანკი ზოგ ვალუტას რამდენიმე ერთეულზე აქვეყნებს (მაგ. RUB — 100-ზე), ამიტომ ვყოფთ quantity-ზე
+        function nbgUnitRate(currency) {
+            const rate = Number(currency?.rate);
+            const quantity = Number(currency?.quantity || 1) || 1;
+            return rate / quantity;
+        }
+
+        function formatOfficialRate(value) {
+            const n = Number(value);
+            if (!Number.isFinite(n)) return '--';
+            return n >= 1 ? n.toFixed(4) : Number(n.toPrecision(4)).toString();
+        }
+
         async function fetchNBG() {
             try {
                 const today = new Date();
@@ -2219,14 +2235,14 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
                 if (data && data.length > 0 && data[0].currencies) {
                     const currencies = data[0].currencies;
                     const dateStr = `${dd}/${mm}/${yyyy}`;
-                    let cacheData = { date: dateStr, marketOfficialRates: {} };
+                    let cacheData = { date: dateStr, marketOfficialRates: {}, unitRates: true };
                     
                     ['USD', 'EUR', 'GBP', 'CHF', 'RUB', 'TRY', 'AMD', 'AZN', 'ILS'].forEach(code => {
                         const obj = currencies.find(c => c.code === code);
                         if (obj) {
-                            const val = obj.rate.toFixed(4);
+                            const unitRate = nbgUnitRate(obj);
+                            const val = formatOfficialRate(unitRate);
                             cacheData[code.toLowerCase()] = val;
-                            const unitRate = Number(obj.rate) / Number(obj.quantity || 1);
                             if (Number.isFinite(unitRate) && unitRate > 0) cacheData.marketOfficialRates[code] = unitRate;
                             const el = document.getElementById(`nbg-${code.toLowerCase()}`);
                             if(el) el.innerText = val;
@@ -2288,8 +2304,9 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
                     return a.code.localeCompare(b.code);
                 })
                 .map(currency => {
-                    const rate = Number(currency.rate);
-                    const previousRate = Number(previousByCode.get(currency.code)?.rate);
+                    const rate = nbgUnitRate(currency);
+                    const previousCurrency = previousByCode.get(currency.code);
+                    const previousRate = previousCurrency ? nbgUnitRate(previousCurrency) : NaN;
                     const change = Number.isFinite(previousRate) && previousRate !== 0
                         ? ((rate - previousRate) / previousRate) * 100
                         : null;
@@ -2297,7 +2314,7 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
                         code: currency.code,
                         title: HOME_OFFICIAL_META[currency.code]?.title || `${currency.code} / ${currency.name || ''}`.trim(),
                         logo: getHomeOfficialLogo(currency.code),
-                        rate: rate.toFixed(4),
+                        rate: formatOfficialRate(rate),
                         change: change === null ? '--' : `${change > 0 ? '+' : ''}${change.toFixed(2)}%`,
                         changeClass: change === null ? 'home-official-change-neutral' : change > 0 ? 'home-official-change-negative' : change < 0 ? 'home-official-change-positive' : 'home-official-change-neutral'
                     };
@@ -3698,7 +3715,7 @@ if (item['Pair (Popular)'] && item['Rate (Popular)']) {
                     setHomeOfficialDateNote();
                     
                     setDisplay('nbg-rates-box', 'flex');
-                    if (Array.isArray(nbg.officialRates)) renderHomeOfficialRates(nbg.officialRates);
+                    if (nbg.unitRates && Array.isArray(nbg.officialRates)) renderHomeOfficialRates(nbg.officialRates);
                     refreshRateRelevanceViews();
                     updateHomeConverter();
                 }

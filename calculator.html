@@ -411,6 +411,7 @@
             .ccy-tabs {
                 display: grid !important;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
                 width: 100%;
                 overflow: visible !important;
                 gap: 7px;
@@ -461,6 +462,27 @@
                 min-width: 0;
                 gap: 10px;
             }
+        }
+        /* სათაური და ქვესათაური ცენტრში */
+        body .seo-page-heading { text-align: center; }
+        body .seo-page-heading p { margin-left: auto; margin-right: auto; }
+        /* ვალუტის ღილაკები — 6 ვალუტა ერთ ხაზზე */
+        .ccy-tabs { gap: 6px; flex-wrap: wrap; overflow-x: visible; }
+        .ccy-tabs .ccy-tab { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 0.82rem; border-radius: 10px; }
+        /* ოფიციალურ კურსზე: ნებისმიერი ვალუტის არჩევა */
+        .ccy-tabs .ccy-more {
+            position: relative; flex: 2.1 1 0; white-space: nowrap; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px;
+            padding: 0 8px; border-radius: 10px; border: 1px dashed #f59e0b; background: rgba(245,158,11,.08);
+            color: var(--text-main); font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: inherit;
+        }
+        .ccy-tabs .ccy-more.active { border-style: solid; background: #f59e0b; color: #1e293b; box-shadow: 0 4px 6px -1px rgba(245,158,11,.25); }
+        .ccy-tabs .ccy-more select {
+            position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px;
+        }
+        .ccy-tabs .ccy-more .ccy-more-arrow { font-size: 0.7rem; opacity: .75; }
+        .ccy-tabs .ccy-more { min-height: 36px; }
+        @media (max-width: 768px) {
+            .ccy-tabs .ccy-more { grid-column: 1 / -1; }
         }
     </style>
 
@@ -734,11 +756,24 @@
         : 'https://allrates-backend.onrender.com/api/rates/latest';
     const API_RATES_FALLBACK_URL = 'https://allrates-backend.onrender.com/api/rates/latest';
 
-    const currencyPriority = { 'EUR': 1, 'GBP': 2, 'USD': 3, 'RUB': 4, 'GEL': 5 };
-    const flags = { 'USD': '🇺🇸', 'EUR': '🇪🇺', 'GBP': '🇬🇧', 'RUB': '🇷🇺', 'GEL': '🇬🇪' };
-    const availableCcys = ['USD', 'EUR', 'GBP', 'RUB', 'GEL'];
+    const currencyPriority = { 'EUR': 1, 'GBP': 2, 'USD': 3, 'RUB': 4, 'TRY': 4.2, 'GEL': 5 };
+    const flags = { 'USD': '🇺🇸', 'EUR': '🇪🇺', 'GBP': '🇬🇧', 'RUB': '🇷🇺', 'TRY': '🇹🇷', 'GEL': '🇬🇪' };
+    const availableCcys = ['USD', 'EUR', 'GBP', 'RUB', 'TRY', 'GEL'];
+    const EXTRA_FLAG_OVERRIDES = { XDR: '🌐', ANG: '🇨🇼', XAU: '🪙' };
+
+    function ccyFlag(code) {
+        if (flags[code]) return flags[code];
+        if (EXTRA_FLAG_OVERRIDES[code]) return EXTRA_FLAG_OVERRIDES[code];
+        const cc = String(code || '').slice(0, 2).toUpperCase();
+        if (!/^[A-Z]{2}$/.test(cc)) return '';
+        return String.fromCodePoint(...[...cc].map(ch => 0x1F1E6 + ch.charCodeAt(0) - 65));
+    }
+    function ccyPriority(code) {
+        return currencyPriority[code] ?? 4.5;
+    }
 
     let nbgRates = { GEL: 1 };
+    let nbgCurrencyList = [];
     let commercialRates = [];
 
     let lastEdited = 'top';
@@ -755,6 +790,7 @@
             categoryTabs.forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
             selectedCategory = tab.getAttribute('data-cat');
+            renderCcyTabs();
             updateAll();
         });
     });
@@ -790,40 +826,56 @@
         }));
     }
 
+    function buildMoreChip(side) {
+        const current = side === 'top' ? valTopCcy : valBottomCcy;
+        const isExtra = !availableCcys.includes(current);
+        const chip = document.createElement('label');
+        chip.className = 'ccy-more' + (isExtra ? ' active' : '');
+        chip.title = 'აირჩიე ნებისმიერი ვალუტა ეროვნული ბანკის ოფიციალური კურსით';
+        chip.innerHTML = `<span>${isExtra ? `${ccyFlag(current)} ${current}` : 'სხვა ვალუტა'}</span><span class="ccy-more-arrow">▼</span>`;
+        const select = document.createElement('select');
+        select.setAttribute('aria-label', 'სხვა ვალუტის არჩევა');
+        const list = nbgCurrencyList.filter(c => !availableCcys.includes(c.code));
+        select.innerHTML = `<option value="" disabled ${isExtra ? '' : 'selected'}>აირჩიე ვალუტა</option>` +
+            list.map(c => `<option value="${c.code}" ${c.code === current ? 'selected' : ''}>${c.code} — ${c.name || ''}</option>`).join('');
+        select.addEventListener('change', () => {
+            if (!select.value) return;
+            if (side === 'top') valTopCcy = select.value; else valBottomCcy = select.value;
+            renderCcyTabs();
+            updateAll();
+        });
+        chip.appendChild(select);
+        return chip;
+    }
+
     function renderCcyTabs() {
-        // Top Container (ვიყიდი)
-        const topContainer = document.getElementById('ccy-tabs-top');
-        topContainer.innerHTML = '';
-        availableCcys.forEach(ccy => {
-            const btn = document.createElement('button');
-            btn.className = 'ccy-tab' + (ccy === valTopCcy ? ' active' : '');
-            btn.innerHTML = ccy; // ONLY TEXT
-            btn.onclick = () => {
-                valTopCcy = ccy;
-                renderCcyTabs();
-                updateAll();
-            };
-            topContainer.appendChild(btn);
+        const officialMode = selectedCategory === 'official';
+        // კომერციულ კატეგორიაზე დაბრუნებისას არასტანდარტული ვალუტა ჩანაცვლდეს
+        if (!officialMode) {
+            if (!availableCcys.includes(valTopCcy)) valTopCcy = valBottomCcy === 'USD' ? 'GEL' : 'USD';
+            if (!availableCcys.includes(valBottomCcy)) valBottomCcy = valTopCcy === 'GEL' ? 'USD' : 'GEL';
+        }
+
+        [['top', 'ccy-tabs-top'], ['bottom', 'ccy-tabs-bottom']].forEach(([side, id]) => {
+            const container = document.getElementById(id);
+            container.innerHTML = '';
+            const current = side === 'top' ? valTopCcy : valBottomCcy;
+            availableCcys.forEach(ccy => {
+                const btn = document.createElement('button');
+                btn.className = 'ccy-tab' + (ccy === current ? ' active' : '');
+                btn.textContent = ccy;
+                btn.onclick = () => {
+                    if (side === 'top') valTopCcy = ccy; else valBottomCcy = ccy;
+                    renderCcyTabs();
+                    updateAll();
+                };
+                container.appendChild(btn);
+            });
+            if (officialMode && nbgCurrencyList.length) container.appendChild(buildMoreChip(side));
         });
 
-        // Bottom Container (გავყიდი)
-        const bottomContainer = document.getElementById('ccy-tabs-bottom');
-        bottomContainer.innerHTML = '';
-        availableCcys.forEach(ccy => {
-            const btn = document.createElement('button');
-            btn.className = 'ccy-tab' + (ccy === valBottomCcy ? ' active' : '');
-            btn.innerHTML = ccy; // ONLY TEXT
-            btn.onclick = () => {
-                valBottomCcy = ccy;
-                renderCcyTabs();
-                updateAll();
-            };
-            bottomContainer.appendChild(btn);
-        });
-
-        // Update displays inside the calc boxes (WITH FLAGS)
-        document.getElementById('ccy-display-top').innerHTML = `${flags[valTopCcy]} ${valTopCcy}`;
-        document.getElementById('ccy-display-bottom').innerHTML = `${flags[valBottomCcy]} ${valBottomCcy}`;
+        document.getElementById('ccy-display-top').innerHTML = `${ccyFlag(valTopCcy)} ${valTopCcy}`;
+        document.getElementById('ccy-display-bottom').innerHTML = `${ccyFlag(valBottomCcy)} ${valBottomCcy}`;
     }
 
     function getBaseCompany(companyName) {
@@ -913,6 +965,11 @@
                     data[0].currencies.forEach(c => {
                         nbgRates[c.code] = c.rate / (c.quantity || 1);
                     });
+                    nbgCurrencyList = data[0].currencies
+                        .filter(c => c && c.code && Number(c.rate) > 0)
+                        .map(c => ({ code: c.code, name: c.name }))
+                        .sort((a, b) => a.code.localeCompare(b.code));
+                    renderCcyTabs();
                 }
             }
 
@@ -1034,7 +1091,7 @@
         let baseCcy, quoteCcy;
         let isReversedForDisplay = false;
 
-        if (currencyPriority[ccyTop] < currencyPriority[ccyBottom]) {
+        if (ccyPriority(ccyTop) < ccyPriority(ccyBottom)) {
             baseCcy = ccyTop;
             quoteCcy = ccyBottom;
         } else {
@@ -1047,7 +1104,7 @@
 
         rateDisplay.innerHTML = `
             <span style="color: var(--text-muted);">1 ${baseCcy} =</span>
-            <span>${displayRate < 0.01 ? displayRate.toFixed(4) : displayRate.toFixed(4)} ${quoteCcy}</span>
+            <span>${displayRate < 0.01 ? Number(displayRate.toPrecision(4)).toString() : displayRate.toFixed(4)} ${quoteCcy}</span>
         `;
 
         let sourceLabel = cat === 'official' ? 'ოფიციალური კურსი' : (bestOption.base === 'nbg' ? 'ეროვნული ბანკი' : (COMPANY_NAMES_KA[bestOption.base] || 'კომერციული ბანკი'));
