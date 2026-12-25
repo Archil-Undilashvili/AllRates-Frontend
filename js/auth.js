@@ -131,7 +131,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    // ადმინის მოწყობილობა Google Analytics-ში არ ითვლება.
+    function markInternalDevice(user) {
+        try { if (user && user.isAdmin) localStorage.setItem("ar_internal", "1"); } catch (_) { /* storage blocked */ }
+    }
+    markInternalDevice(getStoredUser());
+
     function saveSession(data, remember = true) {
+        markInternalDevice(data.user);
         const targetStorage = remember ? localStorage : sessionStorage;
         const fallbackStorage = remember ? sessionStorage : localStorage;
 
@@ -279,6 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!res.ok || !data.user) return;
             const storage = localStorage.getItem("token") ? localStorage : sessionStorage;
             storage.setItem("user", JSON.stringify({ ...user, ...data.user }));
+            markInternalDevice(data.user);
             if (data.user.isAdmin && !document.querySelector(".profile-admin-link")) {
                 document.querySelector(".personal-space-menu")?.remove();
                 updateAuthNav();

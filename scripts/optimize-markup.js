@@ -16,6 +16,13 @@ function optimize(html) {
     const init=document.createElement('script');init.textContent="window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KFQ7LLZ9EF');";
     document.head.append(tag,init);
   }
+  // შიდა (ადმინის) მოწყობილობა: GA აღარ აგზავნის მონაცემს. ნიშანი ჩნდება ადმინ ანგარიშით შესვლისას ან ?internal=1-ით; ?internal=0 აბრუნებს.
+  if(!document.getElementById('ar-internal')) {
+    const optout=document.createElement('script');optout.id='ar-internal';
+    optout.textContent="try{var q=new URLSearchParams(location.search).get('internal');if(q==='1')localStorage.setItem('ar_internal','1');if(q==='0')localStorage.removeItem('ar_internal');if(localStorage.getItem('ar_internal')==='1')window['ga-disable-G-KFQ7LLZ9EF']=true}catch(e){}";
+    const first=document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+    first.parentNode.insertBefore(optout,first);
+  }
   // window.arTrack(name, params): GA4 მოვლენა. კალკულატორზე პირველი შეყვანა = calculator_use, ექსპორტი = file_download.
   if(!document.getElementById('ar-track')) {
     const track=document.createElement('script');track.id='ar-track';
