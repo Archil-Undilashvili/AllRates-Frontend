@@ -347,6 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (res.ok) {
                 saveSession(data, document.getElementById("rememberMe").checked);
+                window.arTrack?.("login", { method: "email" });
                 showMessage("წარმატებული ავტორიზაცია!", true);
                 setTimeout(goToUserPage, 500);
                 return;
@@ -387,6 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             registeredEmail = email;
+            window.arTrack?.("sign_up", { method: "email" });
             if (data.token && data.user) {
                 saveSession(data);
                 showMessage("რეგისტრაცია წარმატებულია!", true);
