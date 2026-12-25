@@ -10,6 +10,18 @@ function optimize(html) {
   document.querySelectorAll('link[href^="https://fonts.googleapis.com/css"]').forEach(el=>el.remove());
   const font=document.createElement('link');font.rel='stylesheet';font.href=fontUrl;document.head.prepend(font);
   for(const origin of ['https://fonts.googleapis.com','https://fonts.gstatic.com'])if(!document.querySelector(`link[rel="preconnect"][href="${origin}"]`)){const link=document.createElement('link');link.rel='preconnect';link.href=origin;if(origin.includes('gstatic'))link.setAttribute('crossorigin','');document.head.prepend(link);}
+  // Google Analytics ყველა გვერდზე (ზოგს აკლდა: კალკულატორები, სტატიები, ანალიტიკა, ოფიციალური წყვილები).
+  if(!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+    const tag=document.createElement('script');tag.setAttribute('async','');tag.setAttribute('src','https://www.googletagmanager.com/gtag/js?id=G-KFQ7LLZ9EF');
+    const init=document.createElement('script');init.textContent="window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KFQ7LLZ9EF');";
+    document.head.append(tag,init);
+  }
+  // window.arTrack(name, params): GA4 მოვლენა. კალკულატორზე პირველი შეყვანა = calculator_use, ექსპორტი = file_download.
+  if(!document.getElementById('ar-track')) {
+    const track=document.createElement('script');track.id='ar-track';
+    track.textContent="window.arTrack=function(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}};(function(){var c=location.pathname.replace(/\\.html$/,'').split('/').pop()||'home',used=false;if(/calculator|kalkulatori|konvertacia|comparison/.test(c)){document.addEventListener('input',function(e){if(used||!e.isTrusted||!e.target.closest('main,form,.calculator-container,.calc-card'))return;used=true;arTrack('calculator_use',{calculator:c})},true)}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#exportBtn,#loan-export-btn,#deposit-export-btn');if(b)arTrack('file_download',{file_extension:'xlsx',link_id:b.id,page:c})},true)})();";
+    document.head.append(track);
+  }
   for(const node of document.querySelectorAll('.home-section[onclick],.forex-rate-link')) {
     let href;
     if(node.dataset.forexPair) href=`/analytics?category=forex&asset=${encodeURIComponent(node.dataset.forexPair)}#asset-chart-title`;

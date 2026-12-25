@@ -481,6 +481,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             body: JSON.stringify(payload)
         });
         const state = alertStateFromApi(data.alert);
+        if (!existing?.apiId) window.arTrack?.('create_alert', { alert_type: payload.alertType || item.category || '', item: item.title || item.id });
         if (state) watchAlerts[item.id] = state;
         saveWatchAlerts();
     }
@@ -1187,7 +1188,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!item) return;
         const index = watchlist.findIndex(saved => saved.id === item.id);
         if (index >= 0) watchlist.splice(index, 1);
-        else watchlist.push(item);
+        else { watchlist.push(item); window.arTrack?.('add_to_watchlist', { item: item.title || item.id, category: activeCategory }); }
         renderWatchlist();
         await saveWatchlist();
     });
