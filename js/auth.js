@@ -260,14 +260,31 @@ document.addEventListener("DOMContentLoaded", () => {
         authBtn.setAttribute("aria-hidden", "true");
         authBtn.style.display = "none";
 
-        if (user.role === "admin") {
-            const adminBtn = document.createElement("a");
-            adminBtn.href = getAuthHref("/admin");
-            adminBtn.className = "nav-link auth-extra-link";
-            adminBtn.textContent = "ადმინ პანელი";
-            authBtn.parentNode.insertBefore(adminBtn, personalMenu);
+        if (user.isAdmin) {
+            const adminLink = document.createElement("a");
+            adminLink.href = getAuthHref("/admin");
+            adminLink.className = "profile-menu-item profile-admin-link";
+            adminLink.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>ადმინ პანელი</span>';
+            personalMenu.querySelector(".personal-space-dropdown").insertBefore(adminLink, logoutItem);
         }
     }
+
+    // ძველ სესიებში შენახულ user-ს isAdmin ველი არ აქვს: ერთხელ განვაახლოთ /me-დან.
+    (async () => {
+        const user = getStoredUser();
+        const token = getStoredToken();
+        if (!user || !token || typeof user.isAdmin === "boolean") return;
+        try {
+            const { res, data } = await fetchAuthJson("/me", { headers: { Authorization: `Bearer ${token}` } });
+            if (!res.ok || !data.user) return;
+            const storage = localStorage.getItem("token") ? localStorage : sessionStorage;
+            storage.setItem("user", JSON.stringify({ ...user, ...data.user }));
+            if (data.user.isAdmin && !document.querySelector(".profile-admin-link")) {
+                document.querySelector(".personal-space-menu")?.remove();
+                updateAuthNav();
+            }
+        } catch (_) { /* offline — skip */ }
+    })();
 
     if (authBtn) {
         authBtn.addEventListener("click", () => {
