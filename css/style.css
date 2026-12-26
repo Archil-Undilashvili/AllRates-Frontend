@@ -10023,8 +10023,14 @@ body.articles-body {
 .site-brand-seasonal { display: none; }
 .site-header.seasonal-winter .site-logo,
 .site-header.seasonal-winter .site-brand-text { display: none; }
-.site-header.seasonal-winter .site-brand-seasonal { display: block; height: 50px; width: auto; max-width: 100%; }
-@media (min-width: 1200px) { .site-header.seasonal-winter .site-brand-seasonal { height: clamp(38px, 2.9vw, 50px); } }
-@media (min-width: 1200px) and (max-width: 1299px) { .site-header.seasonal-winter .site-brand-seasonal { height: 36px; } }
-@media (max-width: 1199px) { .site-header.seasonal-winter .site-brand-seasonal { height: 44px; } }
-@media (max-width: 380px) { .site-header.seasonal-winter .site-brand-seasonal { height: 38px; } }
+.site-header.seasonal-winter { --seasonal-h: 50px; }
+.site-header.seasonal-winter .site-brand { align-items: stretch; }
+.site-header.seasonal-winter .site-brand-seasonal { display: block; height: var(--seasonal-h); width: auto; max-width: none; }
+/* ქვეწარწერა ზუსტად „AllRates.ge (Beta)“-ს ქვეშ, ცენტრში (ტექსტი სურათში იწყება 1.174 × სიმაღლეზე) */
+.site-header.seasonal-winter .site-brand-tagline { box-sizing: border-box; width: calc(var(--seasonal-h) * 5.45); padding-left: calc(var(--seasonal-h) * 1.174); text-align: center !important; }
+@media (min-width: 1200px) { .site-header.seasonal-winter { --seasonal-h: clamp(38px, 2.9vw, 50px); } }
+@media (min-width: 1200px) and (max-width: 1299px) { .site-header.seasonal-winter { --seasonal-h: 36px; } }
+@media (max-width: 1199px) { .site-header.seasonal-winter { --seasonal-h: 44px; } }
+@media (max-width: 380px) { .site-header.seasonal-winter { --seasonal-h: 38px; } }
+@media (max-width: 1199px) { .site-header.seasonal-winter .site-brand-tagline { font-size: 10px !important; } }
+@media (max-width: 380px) { .site-header.seasonal-winter .site-brand-tagline { font-size: 9px !important; } }
