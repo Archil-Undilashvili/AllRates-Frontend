@@ -10101,3 +10101,8 @@ body.articles-body {
     .pension-results #payTable th, .pension-results #payTable td { padding-left: 3px; padding-right: 3px; }
 }
 @media (max-width: 780px) { .pension-results #payTable td:first-child, .pension-results #payTable th:first-child { word-break: break-word; } }
+@media (max-width: 400px) {
+    .pension-results #payTable { font-size: .62rem; }
+    .pension-results #payTable th, .pension-results #payTable td { padding-left: 2px; padding-right: 2px; }
+    .pension-results #payTable td .sub { font-size: .58rem; }
+}
