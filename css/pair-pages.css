@@ -493,3 +493,23 @@
     .asset-rate-tile:last-child { grid-column: 1 / -1; }
     .pair-chart-wrap canvas { height: 290px !important; }
 }
+
+/* === მობილური: გრაფიკის სათაური და ღილაკები ეკრანში ეტევა, გვერდზე გაწევის გარეშე === */
+@media (max-width: 600px) {
+    .asset-chart-toolbar > :is(h1,h2) { flex-wrap: wrap; row-gap: 6px; white-space: normal; }
+    .asset-pair-picker { max-width: 100%; }
+    .asset-pair-picker-trigger { max-width: 100%; }
+    #asset-chart-pair-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .asset-chart-controls-row,
+    .analytics-page .asset-chart-controls-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; overflow: visible; }
+    .asset-chart-market-tabs,
+    .analytics-page .asset-chart-market-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; max-width: none; overflow: visible; padding-bottom: 0; }
+    .asset-chart-market-tab,
+    .analytics-page .asset-chart-market-tab { width: auto; min-width: 0; padding: 9px 6px; white-space: normal; line-height: 1.2; text-align: center; }
+    .asset-chart-market-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .asset-chart-periods { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 6px; width: 100%; }
+    .asset-chart-period-btn { padding: 8px 4px; font-size: .74rem; text-align: center; }
+    .asset-compare-row { gap: 8px; }
+    .asset-compare-row label { flex-wrap: wrap; }
+    #compare-note { margin-left: 0; width: 100%; }
+}
