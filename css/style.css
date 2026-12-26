@@ -6834,6 +6834,7 @@ th.sortable.active-sort .sort-icon {
 /* SEO landing pages */
 .seo-page-shell {
     width: 100%;
+    box-sizing: border-box;
     max-width: 1180px;
     margin: 0 auto;
     padding: 24px 20px 10px;
@@ -10034,3 +10035,23 @@ body.articles-body {
 @media (max-width: 380px) { .site-header.seasonal-winter { --seasonal-h: 38px; } }
 @media (max-width: 1199px) { .site-header.seasonal-winter .site-brand-tagline { font-size: 10px !important; } }
 @media (max-width: 380px) { .site-header.seasonal-winter .site-brand-tagline { font-size: 9px !important; } }
+
+
+/* === მობილური: კალკულატორების ფორმები ეკრანში ეტევა (2 სვეტი, გვერდზე გაწევის გარეშე) === */
+.loan-form > *, .deposit-form > *, .inflation-form > * { min-width: 0; }
+.loan-form input[type="date"] { min-width: 0; max-width: 100%; }
+@media (max-width: 780px) {
+    .loan-form,
+    .deposit-form,
+    .inflation-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; padding: 12px; }
+    .loan-form > button,
+    .loan-form > .loan-form-actions,
+    .loan-form > label:has(input[type="date"]) { grid-column: 1 / -1; }
+    .loan-form span { font-size: .72rem; }
+    .loan-form input, .loan-form select { padding: 0 9px; font-size: .86rem; }
+    .loan-header { min-width: 0; }
+}
+/* ცხრილის min-width გრიდის სვეტს აღარ აგანიერებს: ცხრილი თავის ბლოკში იშლება */
+.loan-shell > * { min-width: 0; }
+/* დამცავი ბადე: მობილურზე გვერდი გვერდულად აღარ „ცურავს“ (clip sticky ჰედერს არ არღვევს) */
+@media (max-width: 780px) { html, body { overflow-x: clip; } }
