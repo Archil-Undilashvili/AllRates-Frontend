@@ -196,7 +196,7 @@ function render() {
     ages.map(x => { const s = scenario(inp, port, x); return `<tr class="${x === inp.retAge ? 'is-selected' : ''}"><td>${x} (${NOW_YEAR + s.yrs})</td><td>${cell(inp, s.acc.PA, s.yrs)}</td><td>${cell(inp, s.total0, s.yrs)}</td></tr>`; }).join('') + '</tbody>';
 
   const show = sc.pay.filter(p => p.age === inp.retAge || p.age % 5 === 0).slice(0, 8);
-  $('payTable').innerHTML = `<thead><tr><th>ასაკი (წელი)</th><th>დარჩენილი სიცოცხლე</th><th>დაგროვებითი/თვე</th><th>სახელმწიფო/თვე</th><th>ჯამი/თვე</th></tr></thead><tbody>` +
+  $('payTable').innerHTML = `<thead><tr><th>ასაკი (წელი)</th><th>დარჩენილი სიცოცხლე</th><th>დაგროვებითი / თვე</th><th>სახელმწიფო / თვე</th><th>ჯამი / თვე</th></tr></thead><tbody>` +
     show.map(p => { const y = p.age - inp.age, st = stateNominal(inp, p.age, y);
       return `<tr><td>${p.age} (${NOW_YEAR + y})</td><td>${lifeExp(inp.sex, p.age).toFixed(1)} წ.</td><td>${cell(inp, p.mp, y)}</td><td>${inp.incState ? cell(inp, st, y) : '—'}</td><td>${cell(inp, p.mp + st, y)}</td></tr>`; }).join('') + '</tbody>';
 
