@@ -10096,7 +10096,7 @@ body.articles-body {
 }
 @media (max-width: 780px) {
     .pension-results .loan-table th { overflow-wrap: normal; hyphens: none; }
-    .pension-results #payTable td:first-child { width: 1%; }
+
     .pension-results #payTable { font-size: .66rem; }
     .pension-results #payTable th, .pension-results #payTable td { padding-left: 3px; padding-right: 3px; }
 }
@@ -10105,4 +10105,16 @@ body.articles-body {
     .pension-results #payTable { font-size: .62rem; }
     .pension-results #payTable th, .pension-results #payTable td { padding-left: 2px; padding-right: 2px; }
     .pension-results #payTable td .sub { font-size: .58rem; }
+}
+/* საერთო მობილური th/td წესები !important-ით არის — საპენსიო ცხრილებს საკუთარი კომპაქტური ზომა სჭირდება */
+@media (max-width: 780px) {
+    .pension-results .loan-table th, .pension-results .loan-table td { padding: 7px 4px !important; font-size: .7rem !important; text-align: right; }
+    .pension-results .loan-table th { font-size: .66rem !important; }
+    .pension-results .loan-table th:first-child, .pension-results .loan-table td:first-child { padding-left: 6px !important; text-align: left; }
+    .pension-results .loan-table th:nth-child(2), .pension-results .loan-table td:nth-child(2) { text-align: left; }
+    .pension-results .loan-table th:last-child, .pension-results .loan-table td:last-child { padding-right: 6px !important; }
+    .pension-results #payTable th, .pension-results #payTable td { padding-left: 3px !important; padding-right: 3px !important; font-size: .66rem !important; }
+}
+@media (max-width: 400px) {
+    .pension-results #payTable th, .pension-results #payTable td { padding-left: 2px !important; padding-right: 2px !important; font-size: .62rem !important; }
 }
