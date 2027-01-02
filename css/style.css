@@ -10118,3 +10118,40 @@ body.articles-body {
 @media (max-width: 400px) {
     .pension-results #payTable th, .pension-results #payTable td { padding-left: 2px !important; padding-right: 2px !important; font-size: .62rem !important; }
 }
+
+/* === სესხის კალკულატორი: გადახდების გრაფიკი მობილურზე — ყველა სვეტი ერთ ეკრანზე === */
+@media (max-width: 780px) {
+    .loan-table-card { padding: 12px 6px; }
+    .loan-table-wrap { overflow-x: auto; }
+    .loan-table:not(.pension-results .loan-table) { min-width: 0; width: 100%; table-layout: auto; }
+    .loan-table th, .loan-table td { padding: 6px 2px !important; font-size: 9.5px !important; line-height: 1.25; letter-spacing: -0.1px; }
+    .loan-table th { white-space: normal !important; font-size: 8.5px !important; vertical-align: bottom; text-align: right; }
+    .loan-table th:first-child, .loan-table td:first-child { padding-left: 4px !important; }
+    .loan-table th:last-child, .loan-table td:last-child { padding-right: 4px !important; }
+    .loan-table td:nth-child(2) { white-space: normal; }
+    .loan-table .loan-prepay-input { min-height: 26px; height: 26px; width: 100%; min-width: 34px; max-width: 52px; padding: 0 3px; font-size: 9.5px; border-radius: 6px; }
+}
+.loan-date-short { display: none; }
+@media (max-width: 780px) { .loan-date-full { display: none; } .loan-date-short { display: inline; } }
+@media (max-width: 780px) {
+    .loan-calculator-page:not(.pension-page) { width: calc(100% - 12px); }
+    .loan-table .loan-rate-value { min-width: 0; display: inline; }
+    .loan-table .loan-rate-input { min-width: 34px; max-width: 48px; }
+}
+.loan-num-short { display: none; }
+@media (max-width: 780px) { .loan-table .loan-num-full { display: none; } .loan-table .loan-num-short { display: inline; } }
+.loan-th-short { display: none; }
+@media (max-width: 780px) { .loan-table .loan-th-full { display: none; } .loan-table .loan-th-short { display: inline; } }
+@media (max-width: 380px) {
+    .loan-table th, .loan-table td { padding: 5px 1px !important; font-size: 8.6px !important; letter-spacing: -0.2px; }
+    .loan-table th { font-size: 8px !important; }
+    .loan-table .loan-prepay-input { min-width: 30px; font-size: 8.6px; padding: 0 2px; }
+}
+@media (min-width: 425px) and (max-width: 780px) {
+    .loan-table th, .loan-table td { font-size: 10.5px !important; padding: 7px 3px !important; }
+    .loan-table th { font-size: 9.5px !important; }
+}
+@media (min-width: 560px) and (max-width: 780px) {
+    .loan-table th, .loan-table td { font-size: 12px !important; padding: 8px 5px !important; }
+    .loan-table th { font-size: 11px !important; }
+}
