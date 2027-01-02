@@ -11,12 +11,12 @@
     <title>სესხის კალკულატორი | AllRates.ge</title>
     <meta name="description" content="სესხის კალკულატორი თვიური გადასახადის, პროცენტის, ძირის დაფარვისა და დარჩენილი ბალანსის დეტალური გრაფიკით.">
     <link rel="canonical" href="https://allrates.ge/loan-calculator">
-    <link data-source="/css/style.css" rel="stylesheet" href="/assets/optimized/style-fd9d0f7f80.min.css">
-    <link data-source="/css/pair-pages.css" rel="stylesheet" href="/assets/optimized/pair-pages-3319e42feb.min.css">
-</head>
+    <link data-source="/css/style.css" rel="stylesheet" href="/assets/optimized/style-c92ac90094.min.css">
+    <link data-source="/css/pair-pages.css" rel="stylesheet" href="/assets/optimized/pair-pages-7f8c669789.min.css">
+<script id="ar-internal">try{var q=new URLSearchParams(location.search).get('internal');if(q==='1')localStorage.setItem('ar_internal','1');if(q==='0')localStorage.removeItem('ar_internal');if(localStorage.getItem('ar_internal')==='1')window['ga-disable-G-KFQ7LLZ9EF']=true}catch(e){}</script><script src="https://www.googletagmanager.com/gtag/js?id=G-KFQ7LLZ9EF" async></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KFQ7LLZ9EF');</script><script id="ar-track">window.arTrack=function(n,p){try{if(typeof gtag==='function')gtag('event',n,p||{})}catch(e){}};(function(){var c=location.pathname.replace(/\.html$/,'').split('/').pop()||'home',used=false;if(/calculator|kalkulatori|konvertacia|comparison/.test(c)){document.addEventListener('input',function(e){if(used||!e.isTrusted||!e.target.closest('main,form,.calculator-container,.calc-card'))return;used=true;arTrack('calculator_use',{calculator:c})},true)}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#exportBtn,#loan-export-btn,#deposit-export-btn');if(b)arTrack('file_download',{file_extension:'xlsx',link_id:b.id,page:c})},true)})();</script></head>
 <body class="loan-calculator-body">
 <!-- STATIC_HEADER_START -->
-<div class="site-header">
+<div class="site-header seasonal-winter">
     <nav class="site-nav" aria-label="მთავარი ნავიგაცია">
         <a href="/" class="site-brand" aria-label="AllRates.ge მთავარი გვერდი">
             <span class="site-brand-main">
@@ -26,6 +26,7 @@
                     <path d="M 50 88 A 38 38 0 0 1 12.4 70 L 2 70 L 22 45 L 42 70 L 30 70 A 24 24 0 0 0 70 70 L 84 86 A 38 38 0 0 1 50 88 Z" fill="url(#logoGrad)" />
                 </svg>
                 <span class="site-brand-text">AllRates<span>.ge</span><span class="site-beta-label">(Beta)</span></span>
+                <img class="site-brand-seasonal" src="/assets/seasonal/winter-brand.webp" width="785" height="144" alt="AllRates.ge (Beta)" decoding="async">
             </span>
             <span class="site-brand-tagline">ბიზნეს და საბანკო პლატფორმა</span>
         </a>
@@ -37,7 +38,7 @@
             <a href="/analytics" class="nav-link" data-page="analytics"><svg class="nav-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 3 5-7" /></svg>ანალიტიკა</a>
             <div class="nav-dropdown nav-calculators">
                 <button class="nav-link nav-dropdown-toggle" type="button" data-page="calculators" aria-expanded="false"><svg class="nav-link-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01" /></svg>კალკულატორები<svg class="nav-dropdown-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg></button>
-                <div class="nav-dropdown-menu" role="menu"><a href="/calculator" class="nav-dropdown-item" data-page="calculator" role="menuitem">კონვერტაციის კალკულატორი</a><a href="/loan-calculator" class="nav-dropdown-item" data-page="loan-calculator" role="menuitem">სესხის კალკულატორი</a><a href="/loan-comparison" class="nav-dropdown-item" data-page="loan-comparison" role="menuitem">სესხების შედარება</a><a href="/deposit-calculator" class="nav-dropdown-item" data-page="deposit-calculator" role="menuitem">დეპოზიტის კალკულატორი</a><a href="/inflation-calculator" class="nav-dropdown-item" data-page="inflation-calculator" role="menuitem">ინფლაციის კალკულატორი</a></div>
+                <div class="nav-dropdown-menu" role="menu"><a href="/calculator" class="nav-dropdown-item" data-page="calculator" role="menuitem"><span class="nav-dd-tile t-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h14l-4 -4" /><path d="M17 14h-14l4 4" /></svg></span>კონვერტაციის კალკულატორი</a><a href="/loan-calculator" class="nav-dropdown-item" data-page="loan-calculator" role="menuitem"><span class="nav-dd-tile t-orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15h-3a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v3" /><path d="M7 10a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8" /><path d="M12 14a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /></svg></span>სესხის კალკულატორი</a><a href="/loan-comparison" class="nav-dropdown-item" data-page="loan-comparison" role="menuitem"><span class="nav-dd-tile t-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20l10 0" /><path d="M6 6l6 -1l6 1" /><path d="M12 3l0 17" /><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" /><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" /></svg></span>სესხების შედარება</a><a href="/deposit-calculator" class="nav-dropdown-item" data-page="deposit-calculator" role="menuitem"><span class="nav-dd-tile t-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 11v.01" /><path d="M5.173 8.378a3 3 0 1 1 4.656 -1.377" /><path d="M16 4v3.803a6.019 6.019 0 0 1 2.658 3.197h1.341a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-1.342c-.336 .95 -.907 1.8 -1.658 2.473v2.027a1.5 1.5 0 0 1 -3 0v-.583a6.04 6.04 0 0 1 -1 .083h-4a6.04 6.04 0 0 1 -1 -.083v.583a1.5 1.5 0 0 1 -3 0v-2l0 -.027a6 6 0 0 1 4 -10.473h2.5l4.5 -3" /></svg></span>დეპოზიტის კალკულატორი</a><a href="/inflation-calculator" class="nav-dropdown-item" data-page="inflation-calculator" role="menuitem"><span class="nav-dd-tile t-red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6 -6l4 4l8 -8" /><path d="M14 7l7 0l0 7" /></svg></span>ინფლაციის კალკულატორი</a><a href="/pension-calculator" class="nav-dropdown-item" data-page="pension-calculator" role="menuitem"><span class="nav-dd-tile t-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21l-1 -4l-2 -3v-6" /><path d="M5 14l-1 -3l4 -3l3 2l3 .5" /><path d="M6 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M7 17l-2 4" /><path d="M16 21v-8.5a1.5 1.5 0 0 1 3 0v.5" /></svg></span>საპენსიო კალკულატორი</a></div>
             </div>
             <a href="/official" class="nav-link nav-link-with-note" data-page="official"><img src="/Logos/nbg_logo_cropped.png" alt="" class="nav-link-logo">ოფიციალური კურსები <span class="nav-download-note">ჩამოტვირთე XLS</span></a>
             <a href="/articles" class="nav-link" data-page="articles"><svg class="nav-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z" /><path d="M8 12h8M8 16h8" /></svg>სტატიები</a>
@@ -48,7 +49,7 @@
     </nav>
 </div>
 <script src="/js/auth.js?v=4"></script>
-<script defer data-source="/js/header-controller.js" src="/assets/optimized/header-controller-3cb5f1001e.min.js"></script>
+<script defer data-source="/js/header-controller.js" src="/assets/optimized/header-controller-a706ccf2fb.min.js"></script>
 
 <!-- STATIC_HEADER_END -->
 
@@ -139,13 +140,13 @@
                         <tr>
                             <th>თვე</th>
                             <th>თარიღი</th>
-                            <th>საწყისი ბალანსი</th>
+                            <th><span class="loan-th-full">საწყისი ბალანსი</span><span class="loan-th-short">ბალანსი</span></th>
                             <th>ძირი</th>
-                            <th>პროცენტი</th>
-                            <th>წლიური %</th>
-                            <th>ძირის დაფარვა</th>
-                            <th>ჯამური გადახდა</th>
-                            <th>დარჩენილი ბალანსი</th>
+                            <th><span class="loan-th-full">პროცენტი</span><span class="loan-th-short">პროც.</span></th>
+                            <th><span class="loan-th-full">წლიური %</span><span class="loan-th-short">წლ. %</span></th>
+                            <th><span class="loan-th-full">ძირის დაფარვა</span><span class="loan-th-short">დაფარვა</span></th>
+                            <th><span class="loan-th-full">ჯამური გადახდა</span><span class="loan-th-short">გადახდა</span></th>
+                            <th><span class="loan-th-full">დარჩენილი ბალანსი</span><span class="loan-th-short">ნაშთი</span></th>
                         </tr>
                     </thead>
                     <tbody id="loan-schedule-body"></tbody>
@@ -156,7 +157,13 @@
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="js/loan-calculator.js"></script>
+<script src="js/loan-calculator.js?v=4"></script>
+
+
+
+
+
+
 
 
 

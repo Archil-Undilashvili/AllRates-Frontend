@@ -35,6 +35,20 @@
         }).format(Number(value || 0));
     }
 
+    function cell(value) {
+        const n = Number(value || 0);
+        const short = new Intl.NumberFormat('ka-GE', { maximumFractionDigits: 0 }).format(Math.round(n));
+        return `<span class="loan-num-full">${money(n)}</span><span class="loan-num-short">${short}</span>`;
+    }
+
+    function shortDate(value) {
+        const v = String(value || '');
+        let m = v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (m) return `${m[3]}.${m[2]}.${m[1].slice(2)}`;
+        m = v.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+        return m ? `${m[1]}.${m[2]}.${m[3].slice(2)}` : v;
+    }
+
     function percent(value) {
         return `${new Intl.NumberFormat('ka-GE', {
             maximumFractionDigits: 2,
@@ -195,10 +209,10 @@
         scheduleBody.innerHTML = rows.map(row => `
             <tr>
                 <td>${row.month}</td>
-                <td>${row.date}</td>
-                <td>${money(row.startBalance)}</td>
-                <td>${money(row.principal)}</td>
-                <td>${money(row.interest)}</td>
+                <td><span class="loan-date-full">${row.date}</span><span class="loan-date-short">${shortDate(row.date)}</span></td>
+                <td>${cell(row.startBalance)}</td>
+                <td>${cell(row.principal)}</td>
+                <td>${cell(row.interest)}</td>
                 <td>
                     ${variableRate
                         ? `<input class="loan-prepay-input loan-rate-input" type="number" min="0" max="100" step="0.01" inputmode="decimal" data-month="${row.month}" value="${rateChanges[row.month] !== undefined ? Number(rateChanges[row.month]).toFixed(2) : ''}" placeholder="${percent(row.annualRate)}">`
@@ -207,8 +221,8 @@
                 <td>
                     <input class="loan-prepay-input" type="number" step="any" inputmode="decimal" data-month="${row.month}" value="${row.extraPrincipal ? row.extraPrincipal.toFixed(2) : ''}" placeholder="0">
                 </td>
-                <td>${money(row.totalPayment)}</td>
-                <td>${money(row.endBalance)}</td>
+                <td>${cell(row.totalPayment)}</td>
+                <td>${cell(row.endBalance)}</td>
             </tr>
         `).join('');
 
